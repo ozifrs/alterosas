@@ -28,6 +28,7 @@ The code and the original artwork (ground textures and little models) are under 
 | Municipal development index (IFDM) 2023 | Firjan | [IFDM](https://www.firjan.com.br/ifdm/), edition of 2025 |
 | Human development and life expectancy 2010 | UNDP, IPEA, Fundação João Pinheiro: Atlas Brasil | Copy in [IDHM](https://github.com/mauriciocramos/IDHM) |
 | Museums 2026, with address, subject and entrance | Ibram, MuseusBR | [National museum register](https://cadastro.museus.gov.br/); weekly hours from the copy in [Mouseion](https://github.com/rodrigosqrt3/Mouseion) |
+| Temperature and rainfall, 1981 to 2010 | CHELSA V2.1, Swiss Federal Research Institute WSL (Karger and others, 2017) | [Global grids of 1 km](https://doi.org/10.16904/envidat.228), averaged by hexagon and by municipality |
 | Land cover 1985 to 2025 | MapBiomas, Collection 11 | Totals by municipality by Marcos Cardoso, in [dashboard-mapbiomas-solo](https://github.com/CardosoMvs/dashboard-mapbiomas-solo) |
 | Rivers, roads, railways | [Global Map of Brazil](https://github.com/globalmaps/gmbr10) © ISCGM/IBGE | The project's files |
 | Relief | [Global Map, Global version, Version 2](https://github.com/globalmaps/gm_el_v2_west) | The project's files |

@@ -16,7 +16,7 @@ P.full=(q,v)=>q.f(v)+(q.un&&v!=null?' '+T(q.un[0],q.un[1]):'');
 const pc=v=>P.num(v,Math.abs(v)<10?1:0)+'%',rs=v=>'R$ '+P.int(v);
 
 /* ---------- colour ramps, light to dark, one hue each */
-const R=P.RAMP={economia:['#FFF3CF','#FADF93','#F0C04F','#DB9A22','#B47312','#844E0C','#573206'],campo:['#F1F6D8','#D9E8A4','#B6D368','#8AB73A','#629523','#416F18','#264A10'],industria:['#FDEBDD','#F9CBAA','#F1A273','#E07743','#BC5322','#8B3813','#5B210A'],escola:['#E0F4F4','#B2E1E2','#79C8CB','#3FA7AE','#1F838C','#0F5F68','#063E46'],cultura:['#FBE8F1','#F4C2D9','#E794BA','#D3619A','#B03779','#821F58','#561039'],natureza:['#E8F4E0','#C5E3B5','#96CB84','#61AC59','#378A3E','#1D672C','#0D451C'],vida:['#ECEBFA','#CFCBF1','#AAA3E3','#8579D0','#6353B5','#463890','#2C2166'],gente:['#E4EEF8','#BED6EE','#90B9E0','#5E97CF','#3375B5','#175692','#0A3866'],cafe:['#F6EADB','#E8CBA6','#D3A472','#B67A46','#8F5729','#663A18','#40220C'],terra:['#FBEEE5','#F3D0B9','#E4A889','#CC7D58','#A95531','#7D361A','#4F1D0B'],split:['#8A4A12','#BE7B36','#E2BB87','#E9E8E2','#9CCDC6','#3F9C93','#0A6860']};
+const R=P.RAMP={economia:['#FFF3CF','#FADF93','#F0C04F','#DB9A22','#B47312','#844E0C','#573206'],campo:['#F1F6D8','#D9E8A4','#B6D368','#8AB73A','#629523','#416F18','#264A10'],industria:['#FDEBDD','#F9CBAA','#F1A273','#E07743','#BC5322','#8B3813','#5B210A'],escola:['#E0F4F4','#B2E1E2','#79C8CB','#3FA7AE','#1F838C','#0F5F68','#063E46'],cultura:['#FBE8F1','#F4C2D9','#E794BA','#D3619A','#B03779','#821F58','#561039'],natureza:['#E8F4E0','#C5E3B5','#96CB84','#61AC59','#378A3E','#1D672C','#0D451C'],vida:['#ECEBFA','#CFCBF1','#AAA3E3','#8579D0','#6353B5','#463890','#2C2166'],gente:['#E4EEF8','#BED6EE','#90B9E0','#5E97CF','#3375B5','#175692','#0A3866'],cafe:['#F6EADB','#E8CBA6','#D3A472','#B67A46','#8F5729','#663A18','#40220C'],terra:['#FBEEE5','#F3D0B9','#E4A889','#CC7D58','#A95531','#7D361A','#4F1D0B'],calor:['#FFF3D6','#FCDDA2','#F8BC6C','#EF9148','#DA6438','#B03B34','#76202F'],split:['#8A4A12','#BE7B36','#E2BB87','#E9E8E2','#9CCDC6','#3F9C93','#0A6860']};
 
 /* ---------- themes: id, icon, colour, measures */
 P.THEMES=[
@@ -25,7 +25,7 @@ P.THEMES=[
  {id:'industria',ic:'gears',c:'#BC5322',n:['Industry','Indústria'],m:['ipc','ish','inw','roy','dam']},
  {id:'escola',ic:'flask',c:'#17767F',n:['Learning','Saber'],m:['ideb','lit','sch','sco','deg','enr','pgs','rnd']},
  {id:'cultura',ic:'mask',c:'#B03779',n:['Culture','Cultura'],m:['cul','mus','her','wor','cub','since']},
- {id:'natureza',ic:'park',c:'#2B7D3F',n:['Nature','Natureza'],m:['elev','nat','nch','time','basin','biome','prot']},
+ {id:'natureza',ic:'park',c:'#2B7D3F',n:['Nature','Natureza'],m:['elev','tmp','rai','nat','nch','time','basin','biome','prot']},
  {id:'vida',ic:'heart',c:'#6353B5',n:['Living','Bem viver'],m:['fd','hdi','exp','mi','sew','wat','tra','net','com','hlt','hea']},
  {id:'gente',ic:'person',c:'#3375B5',n:['People','Gente'],m:['grid','dens','grow','med','urb','race','new','oth']}];
 P.theme=id=>P.THEMES.find(t=>t.id===id);
@@ -34,6 +34,8 @@ P.BASIN={sf:['São Francisco','#D9A13C'],do:['Doce','#C2543A'],je:['Jequitinhonh
 P.JOBS=[['tractor','#7FA82E',['Farming','Campo']],['gears','#D0622B',['Industry and mining','Indústria e mineração']],['crane','#B8912A',['Building','Construção']],['basket','#C2416B',['Trade','Comércio']],['palace','#8A7CC9',['Public services, schools and health','Governo, ensino e saúde']],['briefcase','#3375B5',['Other services','Outros serviços']]];
 /* income of a hexagon: a byte counts steps of 4% from R$ 300 */
 P.incomeAt=i=>{const d=P.D.deep,v=d?d.inc[i]:0;return v?300*1.04**(v-1):null};
+/* yearly mean temperature and rainfall of a hexagon */
+P.tempAt=i=>{const d=P.D.deep,v=d?d.clm[0][i]:0;return v?8+v/5:null};P.rainAt=i=>{const d=P.D.deep,v=d?d.clm[1][i]:0;return v?v*20:null};
 const bn=k=>{const n=P.BASIN[k][0];return Array.isArray(n)?n:[n,n]};
 
 /* ---------- measures. num/den give one figure per municipality and, added up, per region */
@@ -83,6 +85,8 @@ P.defineMeasures=()=>{
   cub:{n:['Culture budget','Gasto com cultura'],l:['Paid by the town hall, R$ per person, 2025','Pago pela prefeitura, R$ por habitante, 2025'],num:m=>V.cub[m]==null?null:V.cub[m]*1000,den:pop,f:rs,b:[40,80,130,200,310,500],s:'Tesouro Nacional, Siconfi',sc:1},
   since:{n:['First on the map','Primeira vez no mapa'],l:['First year on IBGE’s maps of municipalities','Primeiro ano nos mapas de municípios do IBGE'],d:['IBGE’s maps are from 1872, 1900, 1911, 1920, 1933, 1940 and later censuses, so a town can be older than its first map','Os mapas do IBGE são de 1872, 1900, 1911, 1920, 1933, 1940 e dos censos seguintes; uma cidade pode ser mais antiga que o primeiro mapa'],get:one('since'),f:v=>String(v),t:v=>String(v),b:[1900,1915,1935,1945,1955,1965],rv:1,s:'IBGE'},
   elev:{n:['Altitude','Altitude'],l:['Metres above sea level','Metros acima do nível do mar'],b:[300,500,700,900,1100,1400],r:'terra',cell:i=>P.binOf([300,500,700,900,1100,1400],D.elev[i]*12),f:v=>P.int(v)+' m',num:m=>V.alt[m],t:v=>P.int(v),av:1,mt:['Altitude of the town','Altitude da sede'],s:'Global Map'},
+  tmp:{n:['Temperature','Temperatura'],l:['Average of the year, °C, 1981 to 2010','Média do ano, °C, de 1981 a 2010'],d:['Day and night, all months. A model of 1 km fitted to weather stations','Dia e noite, todos os meses. Modelo de 1 km ajustado às estações'],...share('tmp',area),av:1,f:v=>P.fix(v,1)+' °C',t:v=>P.fix(v,1)+'°',b:[18,19.5,21,22.5,23.5,24.5],r:'calor',deep:1,cell:i=>{const v=P.tempAt(i);return v==null?null:P.binOf([18,19.5,21,22.5,23.5,24.5],v)},mt:['Average temperature','Temperatura média'],s:'CHELSA'},
+  rai:{n:['Rainfall','Chuva'],l:['Millimetres a year, 1981 to 2010','Milímetros por ano, de 1981 a 2010'],d:['One millimetre is one litre of water on each square metre','Um milímetro é um litro de água em cada metro quadrado'],...share('rai',area),av:1,f:v=>P.int(v)+' mm',t:v=>P.int(v),b:[800,1000,1200,1350,1500,1700],r:'gente',deep:1,cell:i=>{const v=P.rainAt(i);return v==null?null:P.binOf([800,1000,1200,1350,1500,1700],v)},mt:['Rain in a year','Chuva no ano'],s:'CHELSA'},
   nat:{n:['Native vegetation','Vegetação nativa'],l:['Share of the land, 2025','Parte do território, 2025'],...share('nat25',area),f:pc,b:[15,21,27,36,50,68],s:'MapBiomas',sc:1},
   nch:{un:['points','pontos'],n:['Change since 1985','Mudança desde 1985'],l:['Native vegetation, percentage points','Vegetação nativa, em pontos percentuais'],num:m=>(V.nat25[m]-V.nat85[m])*area(m),den:area,f:v=>(v>0?'+':'')+P.num(v,1),b:[-24,-12,-3,1,4,8],r:'split',s:'MapBiomas',neg:1},
   time:{n:['Land cover over the years','Uso da terra ao longo dos anos'],l:['1985 to 2025','De 1985 a 2025'],time:1,s:'MapBiomas'},

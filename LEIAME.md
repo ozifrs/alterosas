@@ -27,7 +27,8 @@ Dois maiores abrem do mesmo jeito: [os 853 municípios](maps/municipios.geojson)
 - Mostra na ficha de cada cidade o que ela produz, onde as pessoas trabalham, as minas, as barragens e as usinas, o que a lei protege, as tradições vivas, o que a prefeitura recebeu e gastou em 2025, e a posição dela em Minas e no Brasil. Dá para comparar cidades e regiões lado a lado.
 - Conta, em cada hexágono de 5 km², quantas pessoas moram ali, a renda média delas, e as casas, propriedades rurais, escolas, lugares de saúde, templos e lojas que o Censo encontrou.
 - Marca cidades históricas, igrejas, bens tombados, 436 museus (com endereço, a maioria com horário), 897 cachoeiras, picos, grutas, parques, queijos, cafés, doces, festas, ofícios, 255 minas, 318 barragens de mineração e aeródromos, e gente nascida no estado. Cada um cita a sua fonte.
-- Tem 68 mapas em oito temas: economia, campo, indústria, saber, cultura, natureza, bem viver e gente. Quase todos trocam entre o valor real e uma nota de 0 a 100, que é a parte dos municípios com número menor.
+- Tem 70 mapas em oito temas: economia, campo, indústria, saber, cultura, natureza com temperatura e chuva, bem viver e gente. Quase todos trocam entre o valor real e uma nota de 0 a 100, que é a parte dos municípios com número menor.
+- Tem uma aba de relações: escolha dois de 149 números e o mapa mistura as cores deles, com um ponto para cada município, o que acontece nível por nível, se a ligação vale dentro de cada região e quem foge à regra. Catorze duplas já vêm prontas, como chuva e renda, ou café e calor.
 - Segue 15 rotas, parada por parada, entre elas os quatro caminhos da Estrada Real e o trem de passageiros Vitória a Minas.
 - Solta uma gota de chuva em qualquer hexágono e acompanha a descida até ela deixar o estado.
 - Tem três jogos de adivinhar, com um desafio do dia.
@@ -36,6 +37,8 @@ Dois maiores abrem do mesmo jeito: [os 853 municípios](maps/municipios.geojson)
 ![Três telas de celular: as 897 cachoeiras, as autorizações para procurar lítio e as contas de 2025 da prefeitura de Congonhas](docs/phone.webp)
 
 ![O ferro em volta de Belo Horizonte: os hexágonos em vermelho forte têm título de lavra em vigor](docs/map-iron.jpg)
+
+![Como a renda e os anos de estudo andam juntos: as cidades escuras têm muito dos dois, as claras têm pouco, as laranjas e as azuis fogem à regra](docs/map-relations.jpg)
 
 ![Renda média dos responsáveis pelos domicílios em cada hexágono de 5 km², em volta de Belo Horizonte](docs/map-income.jpg)
 

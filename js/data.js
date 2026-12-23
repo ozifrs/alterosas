@@ -3,7 +3,7 @@
 'use strict';
 const P=window.P=window.P||{};
 /* file and size in kB, for the progress bar */
-const FILES={world:['data/world.json',740],towns:['data/towns.json',619],lines:['data/lines.json',307],places:['data/places.json',529],riches:['data/riches.json',187],src:['data/sources.json',41],icons:['data/icons.json',252],sprites:['art/sprites.json',3],ground:['art/ground.webp',737],atlas:['art/sprites.webp',419],relief:['art/relief.webp',474],height:['art/height.png',258],water:['art/water.png',228],paper:['art/paper.webp',52],coast:['art/coast.png',61],tint:['art/tint.webp',2]};
+const FILES={world:['data/world.json',740],towns:['data/towns.json',627],lines:['data/lines.json',307],places:['data/places.json',529],riches:['data/riches.json',187],src:['data/sources.json',41],icons:['data/icons.json',253],sprites:['art/sprites.json',3],ground:['art/ground.webp',737],atlas:['art/sprites.webp',419],relief:['art/relief.webp',474],height:['art/height.png',258],water:['art/water.png',228],paper:['art/paper.webp',52],coast:['art/coast.png',61],tint:['art/tint.webp',2]};
 /* one small raw-deflate decoder, for browsers without DecompressionStream('deflate-raw') */
 function inflate(src,size){
   const out=new Uint8Array(size),LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LX=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
@@ -71,7 +71,9 @@ P.reader=u=>{let p=0;const f=()=>{let v=0,k=1;for(;;){const b=u[p++];v+=(b&127)*
 let job=null;P.deep=()=>job||(job=second().catch(e=>{job=null;throw e}));
 async function second(){
   const r=await fetch('data/deep.json');if(!r.ok)throw Error(r.status);const J=await r.json(),D=P.D,M=D.M,un=a=>unpack(a[1],a[0]),text=u=>new TextDecoder().decode(u).split('\n'),I=J.tit;
-  const [inc,pc,pm,tn,tt,th,tw,her,tra,tur]=await Promise.all([J.inc,J.per.c,J.per.m,I.n,I.t,I.h,I.w,J.her,J.tra,J.tur].map(un)),X={inc,per:{},her:text(her),tra:text(tra),tur:text(tur),slug:J.slug,wide:J.wide,adr:[]};
+  const [inc,pc,pm,tn,tt,th,tw,her,tra,tur]=await Promise.all([J.inc,J.per.c,J.per.m,I.n,I.t,I.h,I.w,J.her,J.tra,J.tur].map(un)),X={inc,per:{},her:text(her),tra:text(tra),tur:text(tur),slug:J.slug,wide:J.wide,adr:[],clm:[]};
+  /* temperature (fifths of a degree above 8) and rainfall (steps of 20 mm), written as steps from one hexagon of the state to the next */
+  for(const u of await Promise.all(J.clm.map(un))){const v=new Uint8Array(D.N);let p=0,q=0;for(let i=0;i<D.N;i++)if(D.own[i]<M)v[i]=q=q+u[p++]&255;X.clm.push(v)}
   /* addresses of the census in each hexagon: homes, farms, schools, health, worship, other establishments, building sites */
   for(const u of await Promise.all(J.adr.map(un))){const f=P.reader(u),v=new Uint16Array(D.N);let p=0;while(!f.end()){p+=f();v[p]=f()}X.adr.push(v)}
   /* permits: hexagons and km2 by town, per mineral */

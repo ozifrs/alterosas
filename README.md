@@ -27,7 +27,8 @@ Two bigger ones open the same way: [the 853 municipalities](maps/municipios.geoj
 - Shows on the page of each town what it produces, where its people work, its mines, dams and power plants, what the law protects, its living traditions, what the town hall received and spent in 2025, and its place in Minas and in Brazil. Towns and regions can be compared side by side.
 - Tells, for each hexagon of 5 km², how many people live there, their average income, and the homes, farms, schools, health places, places of worship and shops that the census found.
 - Marks historic towns, churches, protected buildings, 436 museums (with their address, most with opening hours), 897 waterfalls, peaks, caves, parks, cheeses, coffees, sweets, festivals, crafts, 255 mines, 318 mining dams and aerodromes, and people born in the state. Each one names its source.
-- Has 68 maps in eight themes: economy, farming, industry, learning, culture, nature, living and people. Most switch between the real figure and a score from 0 to 100, which is the share of towns with a lower figure.
+- Has 70 maps in eight themes: economy, farming, industry, learning, culture, nature with temperature and rainfall, living and people. Most switch between the real figure and a score from 0 to 100, which is the share of towns with a lower figure.
+- Has a tab for relations: choose any two of 149 figures and the map mixes their colours, with a dot for each town, what happens level by level, whether the link holds inside each region and which towns break the rule. Fourteen pairs are ready to open, such as rain and income, or coffee and heat.
 - Follows 15 routes stop by stop, among them the four ways of the Estrada Real and the Vitória–Minas passenger train.
 - Drops a raindrop on any hexagon and follows it downhill until it leaves the state.
 - Has three guessing games, with a challenge of the day.
@@ -36,6 +37,8 @@ Two bigger ones open the same way: [the 853 municipalities](maps/municipios.geoj
 ![Three phone screens: the 897 waterfalls, the permits to look for lithium, and the 2025 accounts of the town hall of Congonhas](docs/phone.webp)
 
 ![Iron around Belo Horizonte: the strong red hexagons hold a mining title in force](docs/map-iron.jpg)
+
+![How income and schooling go together: dark towns are high in both, pale towns low in both, orange and blue ones break the rule](docs/map-relations.jpg)
 
 ![Average income of the heads of household in each hexagon of 5 km², around Belo Horizonte](docs/map-income.jpg)
 
@@ -56,7 +59,7 @@ To put a copy of your own online, fork this repository, open **Settings → Page
 ## Useful to know
 
 - Keys: arrows move, `+` and `-` zoom, `0` shows the whole state, `/` searches, `Esc` closes.
-- Links open a place or a map directly: `#cidade-3146107` (IBGE code), `#lugar-pico-da-bandeira`, `#riqueza-coffee`, `#mapa-gpc`, `#rota-er-caminho-velho`, `#regiao-jequitinhonha`.
+- Links open a place or a map directly: `#cidade-3146107` (IBGE code), `#lugar-pico-da-bandeira`, `#riqueza-coffee`, `#mapa-gpc`, `#relacao-rai--rpc`, `#rota-er-caminho-velho`, `#regiao-jequitinhonha`.
 - The towns you mark as visited stay in your browser. Nothing is sent anywhere.
 
 | Folder or file | What it holds |
@@ -67,6 +70,7 @@ To put a copy of your own online, fork this repository, open **Settings → Page
 | `js/places.js` | Kinds of places, routes and regions |
 | `js/riches.js` | Crops, livestock, minerals, energy and treasures: colours, units and maps |
 | `js/ui.js` | Search, legend, details, comparison |
+| `js/pairs.js`, `js/stories.js` | Relations between two figures, and the pairs that are ready to open |
 | `js/play.js` | Games, the map of visited towns, the raindrop |
 | `js/about.js` | Sources and method |
 | `js/main.js` | Start-up, camera, touch and keyboard |
