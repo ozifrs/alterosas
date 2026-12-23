@@ -11,7 +11,8 @@ P.RCAT=[
  {id:'met',ic:'mine',c:'#8F3B2B',n:['Metals','Metais']},
  {id:'roc',ic:'rock',c:'#59627A',n:['Rocks and minerals','Rochas e minerais'],s_:['Rocks','Rochas']},
  {id:'gem',ic:'gem',c:'#7C3C9E',n:['Gems','Pedras preciosas'],s_:['Gems','Gemas']},
- {id:'ene',ic:'bolt',c:'#9A6500',n:['Energy','Energia']}];
+ {id:'ene',ic:'bolt',c:'#9A6500',n:['Energy','Energia']},
+ {id:'tes',ic:'chest',c:'#0F766E',n:['Treasures','Tesouros']}];
 /* farm products: name, icon when it is not the key, other words people may search for */
 const FA={lav:{coffee:['Coffee','Café'],corn:['Corn','Milho'],soy:['Soybeans','Soja'],sugarcane:['Sugarcane','Cana-de-açúcar'],beans:['Beans','Feijão'],potato:['Potatoes','Batata'],tomato:['Tomatoes','Tomate'],garlic:['Garlic','Alho'],onion:['Onions','Cebola'],sorghum:['Sorghum','Sorgo'],wheat:['Wheat','Trigo'],cassava:['Cassava','Mandioca','','aipim macaxeira'],sweet_potato:['Sweet potatoes','Batata-doce'],cotton:['Cotton','Algodão'],peanut:['Peanuts','Amendoim'],rice:['Rice','Arroz'],oats:['Oats','Aveia'],sunflower:['Sunflower','Girassol'],annatto:['Annatto','Urucum'],pepper:['Black pepper','Pimenta-do-reino','black_pepper'],tobacco:['Tobacco','Fumo'],cocoa:['Cocoa','Cacau']},
  fru:{orange:['Oranges','Laranja'],tangerine:['Tangerines','Tangerina','','mexerica ponkan'],lemon:['Lemons and limes','Limão'],banana:['Bananas','Banana'],pineapple:['Pineapples','Abacaxi'],avocado:['Avocados','Abacate'],mango:['Mangoes','Manga'],papaya:['Papayas','Mamão'],passionfruit:['Passion fruit','Maracujá'],guava:['Guavas','Goiaba'],grapes:['Grapes','Uva'],peach:['Peaches','Pêssego'],olive:['Olives','Azeitona','','azeite oliva'],persimmon:['Persimmons','Caqui'],fig:['Figs','Figo'],pear:['Pears','Pera'],apple:['Apples','Maçã'],coconut:['Coconuts','Coco-da-baía'],watermelon:['Watermelons','Melancia']},
@@ -37,7 +38,7 @@ const MI={met:{
  zirconium:['Zirconium','Zircônio','Zr','mine','#B56BE0','It stands heat and corrosion. Almost all of the country’s titles are in Caldas and Poços de Caldas.','Resiste ao calor e à corrosão. Quase todos os títulos do país ficam em Caldas e Poços de Caldas.'],
  beryllium:['Beryl','Berilo','Be','mine','#00A88F','Beryl is the ore of the light metal beryllium, and the mineral of emeralds and aquamarines. It comes from the pegmatites of the northeast and the east.','O berilo é o minério do berílio, metal leve, e o mineral das esmeraldas e águas-marinhas. Sai dos pegmatitos do Nordeste e do Leste de Minas.'],
  uranium:['Uranium','Urânio','U','atom','#8A9500','Brazil’s first uranium mine worked in Caldas. It has been closed since the 1990s and is being cleaned up.','A primeira mina de urânio do Brasil funcionou em Caldas. Está fechada desde os anos 1990 e em recuperação.'],
- rare_earths:['Rare earths','Terras raras','TR','mine','#C2185B','Metals for magnets, motors and screens. The clays of the Poços de Caldas plateau are being studied; there is no mining title yet.','Metais de ímãs, motores e telas. As argilas do planalto de Poços de Caldas estão em estudo; ainda não há título de lavra.']},
+ rare_earths:['Rare earths','Terras raras','TR','mine','#C2185B','Metals for magnets, motors and screens. There is no mining title yet: companies are studying the Poços de Caldas plateau, Araxá and a large area around Patos de Minas and Presidente Olegário.','Metais de ímãs, motores e telas. Ainda não há título de lavra: empresas estudam o planalto de Poços de Caldas, Araxá e uma área grande em volta de Patos de Minas e Presidente Olegário.']},
 roc:{
  limestone:['Limestone','Calcário','','wallstone','#4A92C6','It turns into cement, lime, steel and food for the soil. The same rock holds the caves of Pains, Arcos and Matozinhos.','Vira cimento, cal, aço e corretivo para a lavoura. A mesma rocha guarda as grutas de Pains, Arcos e Matozinhos.'],
  clay:['Clay','Argila','','clay','#C25B2B','For bricks, tiles and furnace linings.','Para tijolos, telhas e revestimento de fornos.'],
@@ -70,7 +71,27 @@ const EN={
  pch:['Small dams','Pequenas hidrelétricas','mill','#2A8CB0','Plants between 5 and 30 MW, most of them without a large lake.','Usinas entre 5 e 30 MW, quase sempre sem grande lago.'],
  cgh:['Micro hydro','Micro-hidrelétricas','turbine','#3E9A92','Plants of up to 5 MW. Many light a farm or a factory.','Usinas de até 5 MW. Muitas atendem uma fazenda ou uma fábrica.'],
  solar:['Solar power','Energia solar','solar','#C27A00','The sun of the north turned Janaúba, Arinos, Pirapora and Jaíba into power stations.','O sol do Norte transformou Janaúba, Arinos, Pirapora e Jaíba em usinas.'],
+ ethanol:['Ethanol','Etanol','pump','#5E8A1E','Mills that turn sugarcane, and some corn, into fuel. Nearly all of them are in the Triângulo and in the west; Montes Claros has a biodiesel plant.','Usinas que transformam cana, e um pouco de milho, em combustível. Quase todas ficam no Triângulo e no oeste; Montes Claros tem uma usina de biodiesel.'],
  thermal:['Thermal power','Termelétricas','thermal','#B4472F','More than half of the capacity burns sugarcane bagasse; steel mills use the gas of their furnaces. Diesel generators are left out.','Mais da metade da potência vem da queima do bagaço de cana; as siderúrgicas usam o gás dos fornos. Geradores a diesel ficam de fora.']};
+/* waterfalls, caves, old sites, protected places and living traditions. pt: points on hexagons; ct: a number per town; st: the towns where a tradition is registered */
+const TE={
+ falls:['pt','Waterfalls','Cachoeiras','falls','#1F7FA6','The waterfalls of the state’s tourism inventory, each one at its place. Many are on private land: ask before you go in.','As cachoeiras do inventário turístico do estado, cada uma no seu lugar. Muitas ficam em terra particular: pergunte antes de entrar.'],
+ caves:['pt','Caves','Cavernas','cave','#7A5A3C','No other state has so many registered caves. Many opened in the limestone around Pains, Arcos and Matozinhos, others in the iron hills of the Quadrilátero.','Nenhum outro estado tem tantas cavernas no cadastro nacional. Muitas se abriram no calcário, em volta de Pains, Arcos e Matozinhos; outras, nas serras de ferro do Quadrilátero.'],
+ geosites:['pt','Geological sites','Sítios geológicos','trilobite','#8A6D1B','Rocks and fossils that tell the story of the Earth, on the list of the Geological Survey of Brazil.','Rochas e fósseis que contam a história da Terra, no cadastro do Serviço Geológico do Brasil.'],
+ archaeology:['pt','Archaeological sites','Sítios arqueológicos','arrowhead','#A44A2F','Painted shelters, old villages and ruins registered by IPHAN. The map shows the hexagon, not the exact spot. The law protects them: look, and leave all as it is.','Abrigos pintados, aldeias antigas e ruínas registrados pelo Iphan. O mapa mostra o hexágono, não o ponto exato. São protegidos por lei: veja e deixe tudo como está.'],
+ protected:['ct','Protected places','Lugares tombados','barroco','#A63A2B','Buildings, town centres and landscapes that the town, the state or the country protects by law.','Imóveis, centros históricos e paisagens que o município, o estado ou a União protege por lei.'],
+ folia:['st','Folias','Folias de Minas','crown','#B4552D','Groups that go from house to house singing for the Three Kings, the Holy Spirit or a saint. State heritage.','Grupos que vão de casa em casa cantando aos Santos Reis, ao Divino ou a um santo. Patrimônio do estado.'],
+ congado:['st','Congado','Congados e reinados','drum','#8E3B8E','Drums, crowns and flags for Our Lady of the Rosary, a tradition of the Black brotherhoods of Minas. State and national heritage.','Tambores, coroas e bandeiras para Nossa Senhora do Rosário, tradição das irmandades negras de Minas. Patrimônio do estado e do Brasil.'],
+ viola:['st','Viola','Violas de Minas','guitar','#7A4E2D','The ten-string guitar of the countryside: how it is made and how it is played. State heritage.','A viola de dez cordas: o jeito de fazer e o jeito de tocar. Patrimônio do estado.'],
+ capoeira:['st','Capoeira','Capoeira','kick','#2F7D5B','Towns with capoeira circles or masters on the register. National heritage.','Municípios com roda ou mestre de capoeira no registro. Patrimônio do Brasil.'],
+ cooking:['st','Mineiro cooking','Cozinha mineira','stew','#B03A2E','The kitchens of corn and cassava, from the wood stove to the backyard. State heritage.','As cozinhas do milho e da mandioca, do fogão a lenha ao quintal. Patrimônio do estado.'],
+ bands:['st','Marching bands','Bandas de música','tuba','#A9780A','The town bands that play at feasts and processions. State heritage.','As bandas das cidades, que tocam nas festas e procissões. Patrimônio do estado.'],
+ cheesemaking:['st','Artisanal cheesemaking','Fazer queijo artesanal','cheese','#C08300','The way of making Minas artisanal cheese, from raw milk. State and national heritage, on UNESCO’s list since 2024.','O modo de fazer o queijo Minas artesanal, de leite cru. Patrimônio do estado e do Brasil, na lista da Unesco desde 2024.'],
+ clay_art:['st','Clay art','Arte em barro','doll','#B5512B','The dolls, jars and figures of the Jequitinhonha valley. State heritage.','As bonecas, moringas e figuras do vale do Jequitinhonha. Patrimônio do estado.'],
+ everlastings:['st','Everlasting flowers','Sempre-vivas','flowers','#A8506E','The pickers of everlasting flowers on the Espinhaço range, and the way they farm. State heritage.','As apanhadoras de sempre-vivas da Serra do Espinhaço e o seu jeito de plantar. Patrimônio do estado.'],
+ bells:['st','Bell ringing','Toque dos sinos','bell','#5D6B7A','In the old gold towns the bells still talk: each ring says who died or which feast is coming. National heritage.','Nas antigas cidades do ouro, os sinos ainda falam: cada toque diz quem morreu ou que festa vem. Patrimônio do Brasil.'],
+ forro:['st','Forró','Forró','accordion','#C2416B','Accordion, triangle and drum. Towns where the roots of forró are registered. National heritage.','Sanfona, triângulo e zabumba. Municípios onde as matrizes do forró estão registradas. Patrimônio do Brasil.']};
+const TS={bands:'band',clay_art:'clay',everlastings:'everlasting'};
 /* the kind of mine marker that belongs to a mineral */
 const ORE={uranium_closed:'uranium',tantalum:'tin',slate:'slate',gems:'gems',diamond:'diamond'};
 P.oreOf=t=>ORE[t]||t;
@@ -93,23 +114,33 @@ P.riches=(D,R)=>{
   /* mining titles: one list of hexagons per mineral */
   const b=K.mc.bytes,L=b.length/3;let p=0,c=0,cells=[];const lists=[];for(let i=0;i<L;i++){const d=b[i]|b[L+i]<<8,s=b[2*L+i];if(d===65535){lists.push(cells);cells=[];c=0;continue}c+=d;if(s)cells.push([c,s/50])}
   const mc={};for(const g in MI)for(const k in MI[g])mc[k]=g;const min=Object.fromEntries(K.min.map((q,i)=>[q.k,{...q,cells:lists[i]}]));
-  for(const g in MI)for(const k in MI[g]){const q=MI[g][k],z=min[k]||{n:0,km:0,m:[],cells:[]},r=RES[k]={k,cat:g,kind:'min',n:[q[0],q[1]],sym:q[2]||null,ic:q[3],al:'',c:q[4],e:q[5],d:q[6],no:z.n,km:z.km,bn:z.b,m:z.m,cells:z.cells,s:'ANM',pr:K.prod&&K.prod[k]};r.v=new Float32Array(M);for(const[m,a]of z.m)r.v[m]=a;r.o=z.m.map(a=>a[0])}
-  for(const k in EN){const q=EN[k];RES[k]={k,cat:'ene',kind:'ene',n:[q[0],q[1]],ic:q[2],al:'',c:q[3],e:q[4],d:q[5],s:k==='hydro'||k==='solar'?'ANEEL':'IDE-Sisema, ANEEL'}}
-  for(const C of P.RCAT)C.L=[...Object.keys(FA[C.id]||{}),...Object.keys(MI[C.id]||{}),...(C.id==='ene'?Object.keys(EN):[])].filter(k=>RES[k]).map(k=>RES[k]);
+  for(const g in MI)for(const k in MI[g]){const q=MI[g][k],z=min[k]||{n:0,km:0,m:[],cells:[]},r=RES[k]={k,cat:g,kind:'min',n:[q[0],q[1]],sym:q[2]||null,ic:q[3],al:'',c:q[4],e:q[5],d:q[6],no:z.n,km:z.km,bn:z.b,m:z.m,cells:z.cells,s:'ANM',pr:K.prod&&K.prod[k]};r.per=K.per&&K.per[k]||null;r.v=new Float32Array(M);for(const[m,a]of z.m)r.v[m]=a;r.o=z.m.map(a=>a[0])}
+  for(const k in EN){const q=EN[k];RES[k]={k,cat:'ene',kind:'ene',n:[q[0],q[1]],ic:q[2],al:'',c:q[3],e:q[4],d:q[5],s:k==='hydro'||k==='solar'?'ANEEL':k==='ethanol'?'EPE':'IDE-Sisema, ANEEL'}}
+  /* treasures */
+  const pts=u=>{const f=P.reader(u),L=[];let p=0;while(!f.end())L.push([p+=f(),f()]);return L},tally=S=>{const c=new Map(),v=new Float32Array(M);for(const s of S){const i=P.cellAt(s.x,s.z);if(i>=0)c.set(i,(c.get(i)||0)+1);v[s.m]++}return[[...c],v]};
+  for(const k in TE){const q=TE[k],r=RES[k]={k,cat:'tes',kind:'tes',sub:q[0],n:[q[1],q[2]],ic:q[3],al:'',c:q[4],e:q[5],d:q[6],ramp:steps(q[4]),cells:[],v:new Float32Array(M)};
+    if(k==='falls'||k==='geosites'){r.sites=D.sites.filter(k==='falls'?s=>s.k==='cach':s=>s.k==='geo'||s.gs);[r.cells,r.v]=tally(r.sites);r.s=k==='falls'?'Secult-MG':'SGB'}
+    else if(k==='caves'){r.cells=pts(K.cav.bytes);r.v.set(V.cav);r.s='ICMBio, CANIE'}else if(k==='archaeology'){r.cells=pts(K.arc.bytes);r.v.set(V.arc);r.s='Iphan'}
+    else if(k==='protected'){r.v.set(V.her);r.s='Iepha-MG'}else{let p=0;for(const d of K.set[TS[k]||k])r.v[p+=d]=1;r.s='Iepha-MG'}
+    r.o=[...r.v.keys()].filter(m=>r.v[m]>0).sort((a,b)=>r.v[b]-r.v[a]||V.p26[b]-V.p26[a]);r.t=r.v.reduce((a,b)=>a+b,0);r.m=r.o.map(m=>[m,r.v[m]])}
+  for(const C of P.RCAT)C.L=[...Object.keys(FA[C.id]||{}),...Object.keys(MI[C.id]||{}),...(C.id==='ene'?Object.keys(EN):[]),...(C.id==='tes'?Object.keys(TE):[])].filter(k=>RES[k]).map(k=>RES[k]);
   /* a figure per municipality that the rest of the app can read like any measure */
   for(const r of Object.values(RES)){r.id='r:'+r.k;r.cat_=P.RCAT.find(z=>z.id===r.cat);
     if(r.kind==='farm'){const mk=per=>{const den=per?m=>V.km[m]:()=>1,X=r.o.map(m=>r.v[m]*r.x/den(m)).sort((a,b)=>a-b),nice=v=>{if(v<=0)return 0;const e=10**Math.floor(Math.log10(v)),z=v/e,s=[1,1.5,2,3,4,5,6,8,10];return s.reduce((a,b)=>Math.abs(b-z)<Math.abs(a-z)?b:a)*e},qs=[.1,.3,.5,.7,.85,.95].map(f=>nice(X[Math.floor(f*(X.length-1))]||0));for(let i=1;i<6;i++)if(qs[i]<=qs[i-1])qs[i]=nice(qs[i-1]*1.6);return{id:r.id+(per?':km':''),res:r,n:r.n,l:per?[r.what[0]+' per km² of territory, 2025',r.what[1]+' por km² de território, 2025']:[r.what[0]+', 2025',r.what[1]+', 2025'],num:m=>r.v[m],get:m=>{const v=r.v[m];return v?per?v*r.x/V.km[m]:v:null},f:per?v=>P.num(v,v<10?1:0)+' '+T(UW[r.u][2],UW[r.u][3])+'/km²':v=>P.amount(r,v),t:per?v=>P.num(v,v<10?1:0):v=>P.tiny(v*r.x),bx:qs,b:per?qs:qs.map(v=>v/r.x),ramp:r.ramp,col:r.c,s:r.s}};r.q=mk(0);r.qk=mk(1)}
-    else if(r.kind==='min')r.q={id:r.id,res:r,n:r.n,l:['Area with a mining title in force, December 2026','Área com título de lavra em vigor, dezembro de 2026'],num:m=>r.v[m]||null,get:m=>r.v[m]||null,f:v=>P.num(v,v<10?1:0)+' km²',t:v=>P.num(v,v<10?1:0)+' km²',col:r.c,s:'ANM, SIGMINE'}}
+    else if(r.kind==='tes'){const st=r.sub==='st',X=[...new Set(r.o.map(m=>r.v[m]))].sort((a,b)=>a-b),Q=r.o.map(m=>r.v[m]).sort((a,b)=>a-b),qs=[.3,.5,.7,.82,.92,.98].map(f=>Q[Math.floor(f*(Q.length-1))]||1);for(let i=0;i<6;i++)qs[i]=Math.max(qs[i],i?qs[i-1]+1:2);r.q={id:r.id,res:r,n:r.n,l:st?['Towns where it is registered, 2026','Municípios com registro, 2026']:['Number in each town, 2026','Quantidade em cada município, 2026'],...(st?{}:{num:m=>r.v[m]||null}),get:m=>r.v[m]||null,f:v=>P.int(v),t:v=>P.int(v),b:qs,bx:qs,ramp:r.ramp,col:r.c,s:r.s}}
+    else if(r.kind==='min')r.q={id:r.id,res:r,n:r.n,l:['Area with a mining title in force, December 2026','Área com título de lavra em vigor, dezembro de 2026'],num:m=>r.v[m]||null,get:m=>r.v[m]||null,f:v=>v<.05?T('under ','menos de ')+P.num(.1,1)+' km²':P.num(v,v<10?1:0)+' km²',t:v=>v<.05?'<'+P.num(.1,1)+' km²':P.num(v,v<10?1:0)+' km²',col:r.c,s:'ANM, SIGMINE'}}
   /* top ten in Minas, by municipality */
   D.ranks=new Map();for(const f of D.farm)f.o.slice(0,10).forEach((m,i)=>{const l=D.ranks.get(m)||[];l.push({f,r:i+1,v:f.v[m]});D.ranks.set(m,l)});for(const l of D.ranks.values())l.sort((a,b)=>a.r-b.r||b.v/b.f.t-a.v/a.f.t);
 };
 P.resName=r=>T(r.n[0],r.n[1]);
+/* one of them: 1 cave, 1 caverna */
+const ONE={falls:['waterfall','cachoeira'],caves:['cave','caverna'],geosites:['geological site','sítio geológico'],archaeology:['archaeological site','sítio arqueológico'],protected:['protected place','lugar tombado']};P.resCount=(r,n)=>n===1&&ONE[r.k]?T(...ONE[r.k]):P.resName(r).toLowerCase();
 /* the colour of a marker: mines and power plants wear that of what they give */
 P.siteColour=s=>{const r=P.RES&&(s.k==='mina'?P.RES[P.oreOf(s.t)]:s.k==='usi'?P.RES[P.plantOf(s)]:null);return r?r.c:P.colour(s.k)};
 /* rank of a municipality in a resource, 1 = first; 0 when it has none */
 P.resRank=(r,m)=>{if(!r.v||!r.v[m])return 0;if(!r.rk){r.rk=new Uint16Array(P.D.M);let p=0;r.o.forEach((k,i)=>{if(!i||r.v[k]<r.v[r.o[i-1]])p=i+1;r.rk[k]=p})}return r.rk[m]};
 /* everything a municipality has: what weighs most in the state comes first */
-P.resOf=m=>Object.values(P.RES).filter(r=>r.v&&r.v[m]>0).map(r=>({r,p:P.resRank(r,m),s:r.v[m]/(r.kind==='min'?r.sum||(r.sum=r.v.reduce((a,b)=>a+b,0)):r.t)})).map(q=>({...q,o:q.p<=10&&q.p*2<=q.r.o.length+1?q.p*(q.r.kind==='min'?1.6:1)-Math.min(.5,q.s):99-q.s})).sort((a,b)=>a.o-b.o);
+P.resOf=m=>Object.values(P.RES).filter(r=>r.kind!=='tes'&&r.v&&r.v[m]>0).map(r=>({r,p:P.resRank(r,m),s:r.v[m]/(r.kind==='min'?r.sum||(r.sum=r.v.reduce((a,b)=>a+b,0)):r.t)})).map(q=>({...q,o:q.p<=10&&q.p*2<=q.r.o.length+1?q.p*(q.r.kind==='min'?1.6:1)-Math.min(.5,q.s):99-q.s})).sort((a,b)=>a.o-b.o);
 /* sums by region */
 P.resRegions=r=>{if(r.rg)return r.rg;const n=P.D.reg.me.length,a=new Float64Array(n);if(r.v)for(let m=0;m<P.D.M;m++)a[P.D.T.me[m]]+=r.v[m];return r.rg=a};
 /* any measure by its id, and the one on the map now */
@@ -127,7 +158,19 @@ let TOPS=null;P.resTops=()=>TOPS||(TOPS=P.RCAT.filter(c=>['lav','fru','cri'].inc
 /* the map of a category, or of one resource: colour of each hexagon, figures of the towns, markers */
 /* markers whose first place is the one asked for; the others of the same spot step back */
 const only=(k,ok)=>{const O=[];for(const m of P.D.marks){if(m.k!==k)continue;const L=m.L.filter(ok);if(L.length)O.push(L.length===m.L.length?m:{...m,L})}return O};
+/* a mineral seen through its exploration permits: always for those that have no title yet, on request for the others */
+P.study=r=>r&&r.kind==='min'&&(P.app.stu||!r.no)&&!!(P.D.deep?P.D.deep.per[r.k]:!r.no);
+/* the hexagons to show of a resource */
+P.resCells=r=>P.study(r)?P.D.deep?P.D.deep.per[r.k].cells:[]:r.cells.map(c=>c[0]);
 P.resMap=(C,r,per)=>{const D=P.D,M=D.M,V=D.T,own=D.own,none=[214,213,204];
+  if(C.id==='tes'){if(!r)return{fn:null,nature:1,marks:D.marks.filter(m=>['cach','gruta','geo','hist','fest','arte'].includes(m.k)&&(m.pr>0||m.k==='geo'||m.k==='fest')),dots:1,kinds:['cach','gruta','geo','hist','fest','arte']};
+    const full=rgb(r.c),pale=rgb(mix(r.c,'#E4E1D6',.74)),text=m=>r.v[m]?r.q.t(r.v[m]):null;
+    if(r.sub==='st')return{fn:i=>{const m=own[i];return m<M?r.v[m]?full:none:null},value:null,marks:[],dots:0,kinds:[]};
+    if(r.sub==='ct'){const cols=r.ramp.map(rgb),ix=new Int8Array(M).fill(-1);for(const m of r.o)ix[m]=P.binOf(r.q.b,r.v[m]);return{fn:i=>{const m=own[i];return m<M?ix[m]>=0?cols[ix[m]]:none:null},value:{text,col:m=>r.v[m]?r.ramp[ix[m]]:null},marks:[],dots:0,kinds:[]}}
+    const on=new Uint8Array(D.N);for(const[c]of r.cells)on[c]=1;const S=r.sites&&new Set(r.sites);
+    return{fn:i=>{const m=own[i];return m>=M?null:on[i]?full:r.v[m]?pale:none},value:S?null:{text,col:m=>r.v[m]?r.c:null},marks:S?(r.gm||(r.gm=D.marks.filter(g=>g.L.some(s=>S.has(s))).map(g=>({...g,L:[{...g.L[0],c:r.c},...g.L.slice(1)]})))):[],dots:1,kinds:S?[...new Set(r.sites.map(s=>s.k))]:[]}}
+  if(P.study(r)){const p=D.deep&&D.deep.per[r.k],on=new Uint8Array(D.N),marks=only('mina',s=>P.oreOf(s.t)===r.k);if(p)for(const c of p.cells)on[c]=1;const deep=rgb(mix(r.c,'#FFFFFF',.18)),pale=rgb(mix(r.c,'#E4E1D6',.80));
+    return{fn:i=>{const m=own[i];return m>=M?null:on[i]?deep:p&&p.v[m]>0?pale:none},value:p?{text:m=>p.v[m]>=.1?P.num(p.v[m],p.v[m]<10?1:0)+' km²':null,col:m=>p.v[m]>=.1?r.c:null}:null,marks,dots:0,kinds:[]}}
   if(C.id==='ene'){const L=only('usi',s=>!r||P.plantOf(s)===r.k).sort((a,b)=>P.mw(b)-P.mw(a));return{fn:null,nature:1,marks:L,dots:1,kinds:['usi'],extra:1}}
   if(r&&r.kind==='farm'){const q=per==='km'?r.qk:r.q,cols=q.ramp.map(rgb),ix=new Int8Array(M).fill(-1);for(let m=0;m<M;m++){const v=q.get(m);if(v!=null)ix[m]=P.binOf(q.b,v)}
     const marks=r.o.slice(0,10).map((m,i)=>({i:'f'+r.k+i,k:'prod',m,x:V.cx[m],z:V.cz[m],pr:i<3?3:1,seat:1,L:[{k:'prod',c:r.c,ic:r.ic,n:V.n[m],m,rank:i+1}]}));
@@ -145,5 +188,5 @@ P.plantOf=s=>s.t==='hydro'||!s.t?s.v>=30?'hydro':s.v>5?'pch':'cgh':s.t;P.mw=m=>m
 P.plants=k=>P.D.sites.filter(s=>s.k==='usi'&&P.plantOf(s)===k).sort((a,b)=>(b.v||0)-(a.v||0));
 P.power=mw=>mw>=1000?P.num(mw/1000,mw>=1e4?1:2)+' GW':P.num(mw,mw<10?1:0)+' MW';
 /* where a resource is, to bring it into view */
-P.resBox=r=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;const add=(x,z)=>{a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z)};if(r.kind==='min')for(const[i]of r.cells){const p=P.centre(i);add(p[0],p[1])}if(r.kind==='min'&&!r.cells.length)for(const m of P.D.marks)if(m.k==='mina'&&m.L.some(s=>P.oreOf(s.t)===r.k))add(m.x,m.z);return c<a?null:[a,b,c,d]};
+P.resBox=r=>{if(r.kind==='tes'&&r.sub!=='pt')return null;let a=1e9,b=1e9,c=-1e9,d=-1e9;const add=(x,z)=>{a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z)};if(r.cells)for(const i of P.resCells(r)){const p=P.centre(i);add(p[0],p[1])}if(r.kind==='min'&&!r.cells.length)for(const m of P.D.marks)if(m.k==='mina'&&m.L.some(s=>P.oreOf(s.t)===r.k))add(m.x,m.z);return c<a?null:[a,b,c,d]};
 })();

@@ -5,11 +5,11 @@ const P=window.P=window.P||{},T=P.T;
 /* groups of markers, as offered in Explore. k: kinds, in the order of the small buttons */
 P.GROUPS=[
  {id:'hist',ic:'barroco',c:'#A63A2B',n:['History','História'],k:['hist','mon','mus']},
- {id:'nat',ic:'peak',c:'#1F7A45',n:['Nature','Natureza'],k:['cach','pico','gruta','parq','lago','agua']},
+ {id:'nat',ic:'peak',c:'#1F7A45',n:['Nature','Natureza'],k:['cach','pico','gruta','geo','parq','lago','agua']},
  {id:'sab',ic:'cheese',c:'#B06F0C',n:['Flavours','Sabores'],k:['queijo','cafe','doce','bebida']},
  {id:'fest',ic:'festival',c:'#AE2F74',n:['Festivals and crafts','Festas e arte'],k:['fest','arte']},
  {id:'gente',ic:'pen',c:'#5B47A8',n:['People','Gente'],k:['gente']},
- {id:'trab',ic:'mine',c:'#4A5568',n:['Work','Trabalho'],k:['mina','ind','usi']},
+ {id:'trab',ic:'mine',c:'#4A5568',n:['Work','Trabalho'],k:['mina','bar','ind','usi']},
  {id:'mais',ic:'univ',c:'#12707F',n:['More','E mais'],k:['univ','cien','est','aero']}];
 /* kind: icon, singular, plural */
 P.KIND={
@@ -19,6 +19,7 @@ P.KIND={
  cach:['falls',['Waterfall','Cachoeira'],['Waterfalls','Cachoeiras']],
  pico:['peak',['Peak','Pico'],['Peaks','Picos']],
  gruta:['cave',['Cave','Gruta'],['Caves','Grutas']],
+ geo:['trilobite',['Geological site','Sítio geológico'],['Geological sites','Sítios geológicos']],
  parq:['park',['Protected area','Área protegida'],['Parks and reserves','Parques e reservas']],
  lago:['lake',['Lake','Represa ou lagoa'],['Lakes','Represas e lagoas']],
  agua:['water_',['Mineral spring','Águas minerais'],['Mineral springs','Águas minerais']],
@@ -30,6 +31,7 @@ P.KIND={
  arte:['craft',['Craft','Ofício e arte'],['Crafts','Ofícios e arte']],
  gente:['person',['Born here','Nasceu aqui'],['People','Gente']],
  mina:['mine',['Mine','Mina'],['Mines','Mineração']],
+ bar:['taildam',['Mining dam','Barragem de mineração'],['Mining dams','Barragens de mineração']],
  ind:['gears',['Industry','Indústria'],['Industry','Indústria']],
  usi:['hydro',['Power plant','Usina'],['Power plants','Usinas']],
  univ:['univ',['Public university','Universidade pública'],['Universities','Universidades']],
@@ -47,7 +49,7 @@ const IND={steel:'steel',metal:'metal',cars:'car',aviation:'helicopter',refinery
  MON={church:'church',sanctuary:'barroco',theatre:'theatre',modern:'pampulha',palace:'palace',station:'station',fountain:'water_',bridge:'bridge',statue:'statue',farm:'barn',archaeology:'cave',ruin:'ruins'},
  WHO={sport:'medal',literature:'pen',music:'guitar',arts:'palette',politics:'bust',cinema_tv:'cinema',history:'scroll',religion:'faith',education:'book',science:'science',aviation:'plane'};
 P.whoIcon=f=>WHO[f]||'person';
-P.iconOf=s=>{switch(s.k){case'mon':return/Vapor/.test(s.n)?'boat':MON[s.t]||(/Ruínas|Bicame/.test(s.n)?'ruins':'palace');case'ind':return IND[s.t]||'gears';case'usi':return{solar:'solar',pch:'mill',cgh:'turbine',thermal:'thermal',wind:'wind'}[s.t]||'hydro';case'mina':return{gems:'gem',diamond:'jewel',slate:'slate',agalmatolite:'powder',soapstone:'pan',quartzite:'rock',topaz:'topaz'}[s.t]||'mine';case'gente':return WHO[s.f]||'person';case'fest':return/Rosário|Congad|Folia|Marujada|Caretagem/.test(s.n)?'drum':/Cinema/.test(s.n)?'film':/Vinho/.test(s.n)?'grapes':/ExpoZebu/.test(s.n)?'cattle':/Milho/i.test(s.n)?'corn':/Jabuticaba/.test(s.n)?'berry':'festival';
+P.iconOf=s=>{switch(s.k){case'mon':return/Vapor/.test(s.n)?'boat':MON[s.t]||(/Ruínas|Bicame/.test(s.n)?'ruins':'palace');case'ind':return IND[s.t]||'gears';case'usi':return{solar:'solar',pch:'mill',cgh:'turbine',thermal:'thermal',wind:'wind',ethanol:'pump'}[s.t]||'hydro';case'mina':return{gems:'gem',diamond:'jewel',slate:'slate',agalmatolite:'powder',soapstone:'pan',quartzite:'rock',topaz:'topaz'}[s.t]||'mine';case'gente':return WHO[s.f]||'person';case'fest':return/Rosário|Congad|Folia|Marujada|Caretagem/.test(s.n)?'drum':/Cinema/.test(s.n)?'film':/Vinho/.test(s.n)?'grapes':/ExpoZebu/.test(s.n)?'cattle':/Milho/i.test(s.n)?'corn':/Jabuticaba/.test(s.n)?'berry':'festival';
  case'arte':return/barro/.test(s.n)?'doll':/Tric|Tece|Fia|Renda|Bordad/i.test(s.n)?'yarn':/estanho|Prata/i.test(s.n)?'jug':'craft';case'cien':return/Observat/.test(s.n)?'telescope':/Geopar|Luzia/.test(s.n)?'fossil':'science';case'prod':return s.ic;case'doce':case'bebida':case'queijo':case'cafe':return s.ic||P.KIND[s.k][0]}return P.KIND[s.k][0]};
 P.siteName=s=>T(s.ne||s.n,s.n);
 /* short names for the map */
@@ -77,18 +79,21 @@ P.places=(D,R)=>{
   const star=/^(Ouro Preto|Diamantina|Tiradentes|Santuário do Senhor Bom Jesus de Matosinhos|Igreja de São Francisco de Assis da Pampulha|Instituto Inhotim|Pico da Bandeira|Cachoeira do Tabuleiro|Gruta do Maquiné|Represa de Furnas|Represa de Três Marias|Santuário do Caraça|Vapor Benjamim Guimarães|ExpoZebu|Cânion do Rio Peruaçu|Região de Salinas|Mina Casa de Pedra)$/;
   for(const s of S){if(s.pr==null)s.pr=s.k==='hist'||s.un?2:s.k==='parq'?(s.d?2:s.v>5000?1:0):s.k==='usi'?(s.x_?0:s.v>300?1:0):s.k==='gente'?0:s.d?1:0;if(star.test(s.n)&&!s.cap&&s.k!=='gente')s.pr=3;if(/^(Carlos Drummond|João Guimarães|Juscelino|Alberto Santos|Edson Arantes|Pelé|Ary Barroso|Antônio Francisco)/.test(s.n)||s.who&&s.who.some(p=>/^(Carlos Drummond|João Guimarães Rosa|Guimarães Rosa|Juscelino|Alberto Santos|Santos Dumont|Pelé|Edson|Ary Barroso)/.test(p.n)))s.pr=Math.max(s.pr,1)}
   /* markers of one kind close together become one */
-  const G=D.marks=[];for(const s of [...S].sort((a,b)=>b.pr-a.pr)){const g=G.find(q=>q.k===s.k&&q.m===s.m&&!!q.small===!!s.x_&&(s.k!=='usi'||q.L[0].t===s.t)&&s.k!=='pico'&&s.k!=='cach'&&s.k!=='parq'&&Math.hypot(q.x-s.x,q.z-s.z)<4.2);if(g)g.L.push(s);else G.push({k:s.k,m:s.m,x:s.x,z:s.z,L:[s],pr:s.pr,...(s.x_?{small:1}:{})})}
-  G.sort((a,b)=>b.pr-a.pr||(P.KIND[a.k][3].id==='nat'?0:1)-(P.KIND[b.k][3].id==='nat'?0:1));
+  const G=D.marks=[];for(const s of [...S].sort((a,b)=>b.pr-a.pr)){const g=G.find(q=>q.k===s.k&&q.m===s.m&&!!q.small===!!s.x_&&(s.k!=='usi'||q.L[0].t===s.t)&&s.k!=='pico'&&(s.k!=='cach'||s.inv&&q.L[0].inv)&&s.k!=='parq'&&Math.hypot(q.x-s.x,q.z-s.z)<4.2);if(g)g.L.push(s);else G.push({k:s.k,m:s.m,x:s.x,z:s.z,L:[s],pr:s.pr,...(s.x_?{small:1}:{})})}
+  /* the long lists of the registers step back: they claim a place after the others and after the names of towns */
+  for(const g of G){const s=g.L[0];if(s.inv||s.k==='bar'||s.st==='listed'||s.k==='geo')g.q=1}
+  G.sort((a,b)=>b.pr-a.pr||(a.q||0)-(b.q||0)||(P.KIND[a.k][3].id==='nat'?0:1)-(P.KIND[b.k][3].id==='nat'?0:1));
   /* the model on the hexagon */
   const model=s=>{const n=s.n,t=s.t;if(s.sp)return s.sp;switch(s.k){case'mon':return/Bom Jesus de Matosinhos$/.test(n)?'congonhas':/Caraça/.test(n)?'caraca':/Pampulha|Casa do Baile/.test(n)?'pampulha':/Vapor/.test(n)?'vapor':/Peruaçu/.test(n)?'canion':/Ponte/.test(n)?null:t==='station'?'mariafumaca':t==='theatre'?'teatro':t==='farm'||/Mosteiro|Passadiço/.test(n)?'casarao':t==='palace'||/Thermas|Câmara/.test(n)?'palacio':t==='fountain'||t==='statue'?'capela':/Ruínas|Bicame|Capela/.test(n)?'capela':old.has(s.m)?'barroca':'igreja';
-      case'mus':return/Inhotim/.test(n)?'inhotim':'museu';case'cach':return'cachoeira';case'pico':return s.v>1900?'peak':'dome1';case'gruta':return'caverna';case'parq':return s.pr&&!s.ie?'parque':null;case'agua':return'aguas';case'usi':return s.x_?null:t==='solar'?'solar':'hydro';case'mina':return t==='gold'?'mina2':t==='gems'||t==='diamond'?'cristal':'mine';
+      case'mus':return/Inhotim/.test(n)?'inhotim':'museu';case'cach':return s.inv?null:'cachoeira';case'pico':return s.v>1900?'peak':'dome1';case'gruta':return s.inv?null:'caverna';case'parq':return s.pr&&!s.ie?'parque':null;case'agua':return'aguas';case'usi':return s.x_?null:t==='solar'?'solar':'hydro';case'mina':return s.st==='listed'?null:t==='gold'?'mina2':t==='gems'||t==='diamond'?'cristal':'mine';
       case'ind':return t==='steel'||t==='metal'?'siderurgica':t==='refinery'||t==='fertilizer'||t==='paper'||t==='ceramics'?'usina':t==='jewellery'?'cristal':'fabrica';case'doce':return s.t==='dairy'?'queijo':'farm';case'bebida':return'alambique';case'fest':return/ExpoZebu/.test(n)?'zebu':'festa';case'arte':return/barro|Cerâmica/.test(n)?'boneca':null;case'univ':return'univ';case'aero':return'airport';case'est':return'estadio';case'cien':return/Observat/.test(n)?'observ':/Luzia/.test(n)?'caverna':'lab'}return null};
   const far=new Set(D.T.cell),V8=D.vis[8],free=(x,z,m,wet,r)=>{let b=-1,bd=1e9;const c0=P.cellAt(x,z),R0=c0>>9,C0=c0&511;for(let dr=-r;dr<=r;dr++)for(let dc=-r;dc<=r;dc++){const rr=R0+dr,cc=C0+dc;if(rr<0||rr>511||cc<0||cc>511)continue;const c=rr*512+cc,o=D.own[c];if(o>=D.M||far.has(c)||D.siteAt.has(c)||!wet&&V8[c]===17)continue;const p=P.centre(c),d=Math.hypot(p[0]-x,p[1]-z)+(o===m?0:1.5);if(d<bd){bd=d;b=c}}return b};
   G.forEach((g,i)=>{g.i=i;const s=g.L[0];for(const q of g.L)q.g=g;
+    if(s.inv||s.st==='listed'||s.k==='bar'||s.k==='geo'||s.x_){g.c=P.cellAt(g.x,g.z);if(!D.siteAt.has(g.c)&&!far.has(g.c))D.siteAt.set(g.c,g);g.sp=null;g.sc=1;return}
     if(g.k==='gente'||s.k==='hist'&&P.fold(V.n[g.m])===P.fold(s.n)||g.k==='doce'&&s.cap){g.seat=1;g.c=V.cell[g.m]}
     else{g.c=free(g.x,g.z,g.m,g.k==='lago'||g.k==='usi',4);if(g.c<0)g.c=free(g.x,g.z,g.m,true,9);D.siteAt.set(g.c,g)}
     const p=P.centre(g.c);g.x=p[0];g.z=p[1];g.sp=g.seat||g.k==='lago'?null:model(s);g.sc=({congonhas:1.15,caraca:1.05,inhotim:1.1,peak:.95,dome1:.95,mine:1.2,mina2:1.25,queijo:1.3,aguas:1.25,zebu:1.35,cristal:1.4,boneca:1.5,alambique:1.35,capela:1.4,festa:1.25,museu:1.15,parque:1.2,mariafumaca:1.15,vapor:1.15,coffee:1.4})[g.sp]||1.15});
-  D.marksOf=by(G);D.sitesOf=by(S);
+  D.marksOf=by(G);D.sitesOf=by(S);D.damv=new Float32Array(D.M);for(const s of S)if(s.k==='bar')D.damv[s.m]+=s.v||0;
   P.markName=g=>g.L.length===1||g.k==='gente'?P.siteName(g.L[0]):T(P.KIND[g.k][2][0]+' of '+V.n[g.m],P.KIND[g.k][2][1]+' de '+V.n[g.m]);
   P.markShort=g=>g.L.length===1?P.shortName(g.L[0]):g.k==='gente'?T(g.L[0].who.length+' people',g.L[0].who.length+' pessoas'):g.L[0].pr>2?P.shortName(g.L[0]):T(P.KIND[g.k][2][0],P.KIND[g.k][2][1]);
   /* routes: lines come as steps of an eighth of a unit */

@@ -55,8 +55,8 @@ class Labels{
     const seat=new Map((flt||[]).map(g=>[g.m,'s'+g.i]));
     const lone={size:13.5,font:OLD,weight:400,style:'italic',ink:INK,halo:PAPER,hw:2.2};
     const tok=(g,i)=>{const s=g.L[0],p=g.pr,ring=p>2?GOLD:null,col=s.c||P.siteColour(s),txt=s.rank?String(s.rank):s.k==='mina'?P.CHEM[s.t]:s.sym||null,ic=P.iconOf(s),n=g.k==='gente'?s.who.length:g.L.length,nn=n>1?n:0,dx=g.seat?({hist:-.42,gente:.42,doce:.0,cafe:0})[g.k]||0:0;
-      far.push({k:'s'+g.i,g,x:g.x+dx*.5,z:g.z,w:nn?33:28,h:28,var:g.seat?[[0,-12,.5,1],[0,10,.5,0],[13,0,0,.5],[-13,0,1,.5]]:[[0,0,.5,.5]],lo:flt?.2:[3.6,2.3,1.05,.2][p],p:q=>this.token(ic,col,q<.8?21:22,txt,ring,q<1?0:nn)});
-      const nr={k:'s'+g.i,g,w:nn?33:28,h:28,lo:flt?FAR*.8:[10,6.4,4.6,3][p],p:()=>this.token(ic,col,26,txt,ring,nn)};if(g.seat){const o=({hist:-1,gente:1})[g.k]||0;near.push({...nr,x:g.x,z:g.z+.74,var:[[o*17,-32,.5,.5],[-o*17,-32,.5,.5],[0,-32,.5,.5],[o*48,-32,.5,.5],[-o*48,-32,.5,.5]],hi:17});near.push({...nr,x:g.x+dx,z:g.z-.55,up:.5,ax:.5,ay:.5,var:[[0,0,.5,.5],[30,0,.5,.5],[-30,0,.5,.5]],lo:17})}else near.push({...nr,x:g.x,z:g.z-.34,up:.55,ax:.5,ay:.5});
+      far.push({k:'s'+g.i,g,x:g.x+dx*.5,z:g.z,w:nn?33:28,h:28,var:g.seat?[[0,-12,.5,1],[0,10,.5,0],[13,0,0,.5],[-13,0,1,.5]]:[[0,0,.5,.5]],lo:flt?.2:g.q?99:[3.6,2.3,1.05,.2][p],p:q=>this.token(ic,col,q<.8?21:22,txt,ring,q<1?0:nn)});
+      const nr={k:'s'+g.i,g,w:nn?33:28,h:28,lo:flt?FAR*.8:g.q?12:[10,6.4,4.6,3][p],p:()=>this.token(ic,col,26,txt,ring,nn)};if(g.seat){const o=({hist:-1,gente:1})[g.k]||0;near.push({...nr,x:g.x,z:g.z+.74,var:[[o*17,-32,.5,.5],[-o*17,-32,.5,.5],[0,-32,.5,.5],[o*48,-32,.5,.5],[-o*48,-32,.5,.5]],hi:17});near.push({...nr,x:g.x+dx,z:g.z-.55,up:.5,ax:.5,ay:.5,var:[[0,0,.5,.5],[30,0,.5,.5],[-30,0,.5,.5]],lo:17})}else near.push({...nr,x:g.x,z:g.z-.34,up:.55,ax:.5,ay:.5});
       if(flt&&C.dots!==0&&mode!=='list'){const r=p>1?5:4.4;for(const L of[far,near])L.push({k:'e'+g.i,g,x:g.x,z:g.z,w:12,h:12,ax:.5,ay:.5,lo:.17,nc:1,p:()=>this.dot('pin',col,r)})}
       if(names&&!g.seat){const t=P.markShort(g),o={size:14,weight:600,ink:'#FFF3D2',halo:NIGHT};near.push({k:'n'+g.i,g,x:g.x,z:g.z+.72,w:this.tw(t,o),h:21,ax:.5,ay:.5,lo:p>=2?11:18,late:1,p:()=>this.text(t,o)})}};
     const city=m=>{const p=V.p26[m],bh=m===D.bh,x=V.cx[m],z=V.cz[m],up=D.old.has(m)?.62:!bh&&V.dbh[m]<45?3.2:1,is=open(m),lead=C.first&&C.first.has(m),tie=lead&&C.seats&&seat.get(m);
@@ -78,10 +78,10 @@ class Labels{
     if(C.words)C.words.forEach((q,i)=>free({t:q.t,x:q.x,z:q.z,to:far},'w'+i,{size:Math.round(13+q.s*5),font:HEAD,weight:700,hw:2.8,ls:.3},.2,6));
     if(names)city(D.bh);title();paper();if(flt)marks.forEach(tok);if(names&&C.first)for(const m of C.first)if(m!==D.bh)city(m);
     if(!quiz){const V26=V.p26,small=(a,b,o)=>{if(names)for(const m of D.byPop)if(V26[m]<a&&V26[m]>=b&&(o==null||D.old.has(m)===o)&&!(C.first&&C.first.has(m)))city(m)};
-      if(names)cs(2e6,2.4e5);if(!flt)for(const g of marks)if(g.pr>2)tok(g);if(ex&&!C.words&&!C.open)regions();if(names)cs(2.4e5,6e4);if(!flt)for(const g of marks)if(g.pr===2)tok(g);small(6e4,0,true);small(6e4,2e4,false);if(mode!=='theme')water();if(!flt)for(const g of marks)if(g.pr<2)tok(g);small(2e4,0,false);if(names&&mode!=='theme')villages()}
+      if(names)cs(2e6,2.4e5);if(!flt)for(const g of marks)if(g.pr>2)tok(g);if(ex&&!C.words&&!C.open)regions();if(names)cs(2.4e5,6e4);if(!flt)for(const g of marks)if(g.pr===2)tok(g);small(6e4,0,true);small(6e4,2e4,false);if(mode!=='theme')water();if(!flt)for(const g of marks)if(g.pr<2&&!g.q)tok(g);small(2e4,0,false);if(!flt)for(const g of marks)if(g.pr<2&&g.q)tok(g);if(names&&mode!=='theme')villages()}
     else{if(C.quiz&&C.quiz.regions)regions();water()}
     /* close by, the plates of towns come first, then the markers */
-    const rk=c=>c.stop!=null?0:c.late?5:c.m!=null?1:c.g?2:c.k[0]==='d'?3:4;near.forEach((c,i)=>c.ix=i);near.sort((a,b)=>rk(a)-rk(b)||a.ix-b.ix);return{far,near}}
+    const rk=c=>c.stop!=null?0:c.late?5:c.m!=null?1:c.g?c.g.q?3.5:2:c.k[0]==='d'?3:4;near.forEach((c,i)=>c.ix=i);near.sort((a,b)=>rk(a)-rk(b)||a.ix-b.ix);return{far,near}}
   *arrange(){
     const cand=this.candidates(),M=this.map;yield;const out={};
     for(const[name,s0,s1]of[['far',.17,FAR*1.12],['near',FAR*.86,88]]){let pend=cand[name],placed=[];const on=new Map(),beside=v=>{const a=v[0]+(.5-v[2])*28,b=v[1]+(.5-v[3])*28-1,r=[a+13,b,0,.5],l=[a-14,b,1,.5];return v[0]>0?[r]:v[0]<0?[l]:[r,l]},gap=name==='far'?5:3,done=[];let n=0;

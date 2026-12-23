@@ -3,7 +3,7 @@
 'use strict';
 const P=window.P=window.P||{};
 /* file and size in kB, for the progress bar */
-const FILES={world:['data/world.json',740],towns:['data/towns.json',442],lines:['data/lines.json',307],places:['data/places.json',276],riches:['data/riches.json',170],src:['data/sources.json',45],icons:['data/icons.json',227],sprites:['art/sprites.json',3],ground:['art/ground.webp',737],atlas:['art/sprites.webp',419],relief:['art/relief.webp',474],height:['art/height.png',258],water:['art/water.png',228],paper:['art/paper.webp',52],coast:['art/coast.png',61],tint:['art/tint.webp',2]};
+const FILES={world:['data/world.json',740],towns:['data/towns.json',619],lines:['data/lines.json',307],places:['data/places.json',529],riches:['data/riches.json',187],src:['data/sources.json',41],icons:['data/icons.json',252],sprites:['art/sprites.json',3],ground:['art/ground.webp',737],atlas:['art/sprites.webp',419],relief:['art/relief.webp',474],height:['art/height.png',258],water:['art/water.png',228],paper:['art/paper.webp',52],coast:['art/coast.png',61],tint:['art/tint.webp',2]};
 /* one small raw-deflate decoder, for browsers without DecompressionStream('deflate-raw') */
 function inflate(src,size){
   const out=new Uint8Array(size),LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LX=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
@@ -60,10 +60,25 @@ async function build(R){
   T.cx=T.cell.map(c=>P.centre(c)[0]);T.cz=T.cell.map(c=>P.centre(c)[1]);D.seatAt=new Map(T.cell.map((c,m)=>[c,m]));D.byPop=[...Array(n).keys()].sort((a,b)=>T.p26[b]-T.p26[a]);D.rankOf=new Int32Array(n);D.byPop.forEach((m,i)=>D.rankOf[m]=i+1);D.byCode=new Map(T.code.map((c,i)=>[c,i]));
   D.smallAt=new Map();for(const d of [...D.districts,...D.villages]){const c=P.cellAt(d.x,d.z);if(c<0||D.seatAt.has(c))continue;let a=D.smallAt.get(c);if(!a)D.smallAt.set(c,a=[]);a.push(d)}D.districtsOf=Array.from({length:n},()=>[]);D.villagesOf=Array.from({length:n},()=>[]);D.districts.forEach(d=>D.districtsOf[d.m].push(d));D.villages.forEach(d=>D.villagesOf[d.m].push(d));
   D.bh=T.n.indexOf('Belo Horizonte');D.cells=new Int32Array(n);for(let i=0;i<N;i++)if(D.own[i]<n)D.cells[D.own[i]]++;
-  const K=R.riches;if(K)for(const k of['fv','mc'])K[k]={bytes:await unpack(K[k][1],K[k][0])};
+  const K=R.riches;if(K)for(const k of['fv','mc','cav','arc'])K[k]={bytes:await unpack(K[k][1],K[k][0])};
   D.siteAt=new Map();D.sites=[];if(P.places)P.places(D,R);if(P.riches)P.riches(D,R);
   return D;
 }
+/* numbers of variable length: seven bits a byte, the highest one says that more follow */
+P.reader=u=>{let p=0;const f=()=>{let v=0,k=1;for(;;){const b=u[p++];v+=(b&127)*k;if(b<128)return v;k*=128}};f.end=()=>p>=u.length;return f};
+/* what only some pages need comes in a second file, after the first view: income and addresses by hexagon, exploration permits, every mining title with its holder,
+   what the law protects, traditions and the state's tourism list. P.deep() promises it; D.deep is there once it has arrived */
+let job=null;P.deep=()=>job||(job=second().catch(e=>{job=null;throw e}));
+async function second(){
+  const r=await fetch('data/deep.json');if(!r.ok)throw Error(r.status);const J=await r.json(),D=P.D,M=D.M,un=a=>unpack(a[1],a[0]),text=u=>new TextDecoder().decode(u).split('\n'),I=J.tit;
+  const [inc,pc,pm,tn,tt,th,tw,her,tra,tur]=await Promise.all([J.inc,J.per.c,J.per.m,I.n,I.t,I.h,I.w,J.her,J.tra,J.tur].map(un)),X={inc,per:{},her:text(her),tra:text(tra),tur:text(tur),slug:J.slug,wide:J.wide,adr:[]};
+  /* addresses of the census in each hexagon: homes, farms, schools, health, worship, other establishments, building sites */
+  for(const u of await Promise.all(J.adr.map(un))){const f=P.reader(u),v=new Uint16Array(D.N);let p=0;while(!f.end()){p+=f();v[p]=f()}X.adr.push(v)}
+  /* permits: hexagons and km2 by town, per mineral */
+  const a=P.reader(pc),b=P.reader(pm);J.per.k.forEach((k,i)=>{const cells=[],v=new Float32Array(M);let p=0;for(let n=a();n--;)cells.push(p+=a());p=0;for(let n=b();n--;){p+=b();v[p]=b()/10}X.per[k]={pe:J.per.s[i][0],rq:J.per.s[i][1],km:J.per.s[i][2],cells,v,o:[...v.keys()].filter(m=>v[m]>0).sort((x,y)=>v[y]-v[x])}});
+  /* titles: number, year, kind, mineral, holder, hectares; then the hexagons each one touches */
+  const n=I.c,names=text(tn),t=X.tit=[],w=P.reader(th);X.titAt=new Map();let c0=0,q=0;for(let i=0;i<n;i++){const h=tt[5*n+i]|tt[6*n+i]<<8,o={no:tt[i]|tt[n+i]<<8|tt[2*n+i]<<16,y:1900+tt[3*n+i],f:tt[4*n+i]>>6,k:I.k[tt[4*n+i]&63],h:h===65535?null:names[h],ha:(tt[7*n+i]|tt[8*n+i]<<8|tt[9*n+i]<<16)/100,L:[]};let p=c0;for(let k=w(),j=0;j<k;j++){p+=w();if(!j)c0=p;const s=tw[q++]/50;o.L.push([p,s]);const l=X.titAt.get(p);if(l)l.push([o,s]);else X.titAt.set(p,[[o,s]])}t.push(o)}
+  return D.deep=X}
 /* geometry on the grid: 1 world unit = centre to corner of a hexagon */
 const Q=Math.sqrt(3);
 P.centre=i=>{const r=i>>9,c=i&511;return[Q*(c+.5*(r&1)),1.5*r]};

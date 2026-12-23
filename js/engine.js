@@ -205,7 +205,8 @@ class Map3D{
   setFog(open){const D=this.D,gl=this.gl;if(!open){this.fogTo=0;this.fogOpen=null;this.chunks.clear();this.instKey='';return}const f=this.fog=new Uint8Array(D.N);for(let i=0;i<D.N;i++)f[i]=D.own[i]<D.M?(open(D.own[i])?0:255):128;/* outside: half, so the edge stays soft */
     for(let i=0;i<D.N;i++)if(D.own[i]>=D.M){let a=0,n=0;for(let k=0;k<6;k++){const j=P.nb(i,k);if(j>=0&&D.own[j]<D.M){a+=f[j];n++}}if(n)f[i]=a/n}
     gl.bindTexture(gl.TEXTURE_2D,this.tx.fog);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,512,512,0,gl.RED,gl.UNSIGNED_BYTE,f);this.fogTo=1;this.fogOpen=open;this.chunks.clear();this.instKey=''}
-  setShow(kinds,nature,extra){this.extra=!!extra;this.kinds=new Set(kinds);this.nature=nature?1:0;this.chunks.clear();this.instKey=''}
+  /* nature: 1 trees and animals too, 0 only towns and places, -1 no houses either, so that the colour of each hexagon can be seen */
+  setShow(kinds,nature,extra){this.extra=!!extra;this.kinds=new Set(kinds);this.nature=nature>0?1:0;this.bare=nature<0;this.chunks.clear();this.instKey=''}
   /* lines drawn on top: {pts:[[x,z]..], c:[r,g,b], w: pixels, kind: 8 route | 9 dashed, round} */
   setPaths(L){const gl=this.gl;for(const p of this.paths)if(p.g){gl.deleteVertexArray(p.g.v)}this.paths=L||[]}
   has(s){return this.kinds.has(s.k)&&(!s.small||this.extra)}
@@ -254,6 +255,7 @@ class Map3D{
     const D=this.D,m=D.own[i];if(m>=D.M||this.fogOpen&&!this.fogOpen(m))return;const v=D.vis[this.year][i],r=i>>9,c=i&511,x=Q*(c+.5*(r&1)),z=1.5*r,s=this.sid,N=this.nature,seat=D.seatAt.get(i),st=D.siteAt.get(i),pop=D.pop[i];
     const wet=k=>{const j=P.nb(i,k);return j<0||D.own[j]>=D.M||D.vis[this.year][j]===WA},put=(dx,dz,sc,id)=>{if(id!=null)out.push(x+dx,z+dz,sc,id)};
     const ring=(n,rad,p,sc,seed)=>{if(!N)return;for(let k=0;k<n;k++){const a=(k/n)*6.283+rnd(i,seed+k)*.7,q=Math.floor(((a+.5236)%6.283)/1.0472)%6;if(rnd(i,seed+40+k)>p||wet(q))continue;const u=rad*(.86+rnd(i,seed+20+k)*.28);put(Math.cos(a)*u,Math.sin(a)*u*.92,sc*(.86+rnd(i,seed+60+k)*.28),this.tree(i,seed+k))}};
+    if(this.bare){if(st&&this.has(st)&&st.sp)this.site(i,st,out);return}
     if(seat!=null){this.town(i,pop,put,ring,seat);return}
     if(st&&this.has(st)&&st.sp){this.site(i,st,out);ring(6,.80,v<=GR?.7:.3,.72,3);return}
     if(v===UR){this.town(i,pop,put,ring,-1);return}
