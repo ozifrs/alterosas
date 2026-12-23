@@ -1,0 +1,21 @@
+{
+ "name": "Alterosas: Minas Gerais em hexágonos",
+ "short_name": "Alterosas",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#EADBB8",
+ "theme_color": "#12388A",
+ "icons": [
+  {
+   "src": "art/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "art/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

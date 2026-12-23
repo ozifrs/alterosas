@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alterosas: Minas Gerais em hexágonos</title>
+<meta name="description" content="Minas Gerais em relevo, em 117 mil hexágonos: 853 municípios, 42 mapas, rotas, jogos e a viagem de uma gota de chuva. Em português e inglês.">
+<meta property="og:title" content="Alterosas: Minas Gerais em hexágonos">
+<meta property="og:description" content="Minas Gerais em relevo, em 117 mil hexágonos: 853 municípios, 42 mapas, rotas, jogos e a viagem de uma gota de chuva. Em português e inglês.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ozifrs.github.io/alterosas/">
+<meta property="og:image" content="https://ozifrs.github.io/alterosas/docs/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12388A">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <h1 class="vh">Alterosas: Minas Gerais em hexágonos</h1>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="ov" tabindex="0" role="application" aria-label="Mapa de Minas Gerais em hexágonos"></canvas>
+  <header id="top" class="plate">
+    <button id="home" type="button"><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#F7F4E8" d="M20 1.5 37.6 11.7v20.6L20 42.5 2.4 32.3V11.7z"/><path fill="#D0202E" d="M20 9.5 31.6 30H8.4z"/></svg></button>
+    <button id="find" type="button"></button>
+    <button id="lang" type="button">EN</button>
+    <button id="more" type="button"></button>
+  </header>
+  <section id="hud" class="plate" aria-live="polite" hidden></section>
+  <button id="mini" type="button"><canvas width="240" height="200"></canvas></button>
+  <div id="tools" role="group"><button type="button" id="zin"></button><button type="button" id="zout"></button></div>
+  <div id="foot">
+    <section id="tray"></section>
+    <nav id="tabs" class="plate"></nav>
+  </div>
+  <div id="pop" hidden></div>
+  <aside id="sheet" hidden></aside>
+  <div id="toast" role="status" hidden></div>
+  <div id="load"><div>
+    <svg id="pen" viewBox="0 0 310 254" aria-hidden="true"><path pathLength="100" d="M184 5l10 1l5 2l-2 5l0 4l9 4l8-4l8 2l16 11l5 0l2 2l8-2l12 12l0 7l5 0l5-3l3 1l1-1l2 2l1-1l4 4l3-2l2 2l4 0l2 3l7 3l1 3l-2 5l-4 4l-1-1l-2 5l-3 0l-2 5l3 3l-7 0l-2 5l0 6l-2 4l11 9l0 7l-9-3l-4 4l-5-2l3 6l-4-2l-4 2l-3 4l0 3l4 1l-1 5l3 1l0 4l-8-1l0 2l6 3l-2 2l4 4l-1 8l-3 1l1 2l-4 3l-1 6l-3 1l-2 7l-10 0l-2 4l1 9l-5 8l-5 1l2 2l-3 3l-2 9l-3 4l3 2l-23 11l0-2l-3-1l-8 2l-5 0l-13 5l-6 0l-5 3l-11 3l-8 5l-2-2l-5 2l-2-2l1 2l-3 2l3 1l-2 3l-15 1l0-4l-3-2l2-1l-1-3l-6-3l-2-4l3-4l-3-2l3-2l-2-5l4-6l1-4l-4-3l-10 2l-3-13l-3-2l4-7l-5-6l1-7l-6-6l-4 2l-2-2l-4 1l-1 4l-2-3l-4 3l-3-3l-1 3l-15 1l-2 8l-2-2l0-6l-2 0l-4 4l-3-5l2-4l-5 0l-3-2l-9 2l-12-2l-4-3l-13 9l-2-10l3-4l-1-3l4 1l-2-3l2-3l7-6l1-4l5-7l6-1l1-2l7 1l6-4l4 4l5-7l3 0l4-3l3 2l7-2l7 2l1-2l9 5l17-13l-2-6l3-6l-2-3l-5 0l-1-3l11-12l-3-9l-6-5l4-6l0-7l14-4l-2-7l-2-2l3-6l-3-3l0-5l2-1l6 2l4-1l-2-7l2-3l5 3l1 3l7 0l1 3l-4 5l2 2l3-4l6 0l14-11l3 0l15-11l6-3Z"/><circle cx="193.5" cy="164.6" r="4.5"/></svg>
+    <p class="ti">Alterosas</p><p class="tt">Minas Gerais em hexágonos</p><p id="msg" role="status">Carregando o mapa</p></div></div>
+</div>
+<ul id="cities" class="vh" aria-hidden="true"></ul>
+<script src="js/site.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/places.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/play.js"></script>
+<script src="js/about.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
