@@ -80,7 +80,7 @@ It uses no outside library. The scripts that prepared the data are not included.
 
 - Population, GDP, sectors, companies and organisations equal IBGE's figures in all 853 municipalities, and so do the school scores and the students at INEP.
 - Of the 68 farm and forest products, 60 add up exactly to IBGE's total for the state in 2025. In the others the difference is below 0.3%.
-- A mining title does not mean that the mine is running, and a large area does not mean a lot of ore. The outlines come from the register of the National Mining Agency and add up to exactly its total. Private persons and one-person firms are not named as holders.
+- A mining title does not mean that the mine is running, and a large area does not mean a lot of ore. The outlines come from the register of the National Mining Agency and add up to exactly its total. Private persons, and firms with a person’s full name, are not named as holders.
 - Human development and life expectancy are from 2010, because nobody has calculated them for each town since then. The value added by each sector is from 2021, the last year IBGE has given by town.
 - IBGE gives the inequality index only for the states. The figure of each town was worked out from the census table of incomes, with a usual error of 0.004.
 - Land cover and the 2010 figures were read from public copies of official tables, not from the producers' own files. [CREDITS.md](CREDITS.md) says which.

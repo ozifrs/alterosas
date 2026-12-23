@@ -59,7 +59,7 @@ As cidades que você marca como visitadas ficam no seu navegador. Nada é enviad
 
 - População, PIB, setores, empresas e organizações são iguais aos números do IBGE nos 853 municípios, e as notas das escolas e as matrículas, aos do Inep.
 - Dos 68 produtos do campo e da mata, 60 somam exatamente o total do IBGE para o estado em 2025. Nos outros, a diferença fica abaixo de 0,3%.
-- Ter título de lavra não quer dizer que a mina funcione, e área grande não quer dizer muito minério. Os contornos vêm do cadastro da Agência Nacional de Mineração e somam exatamente o total dele. Pessoas físicas e firmas individuais não são citadas como titulares.
+- Ter título de lavra não quer dizer que a mina funcione, e área grande não quer dizer muito minério. Os contornos vêm do cadastro da Agência Nacional de Mineração e somam exatamente o total dele. Pessoas físicas, e firmas com o nome completo de alguém, não são citadas como titulares.
 - Desenvolvimento humano e expectativa de vida são de 2010, porque ninguém os calculou por município desde então. O valor de cada setor é de 2021, o último ano que o IBGE deu por município.
 - O IBGE só dá o índice de desigualdade para os estados. O número de cada município foi calculado pela tabela de rendas do Censo, com erro típico de 0,004.
 - O uso da terra e os números de 2010 vêm de cópias públicas de tabelas oficiais, não dos arquivos dos produtores. [CREDITS.md](CREDITS.md) (em inglês) diz quais.
