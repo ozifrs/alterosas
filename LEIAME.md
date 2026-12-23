@@ -6,6 +6,8 @@
 
 Minas Gerais como um bloco de terra em relevo sobre um mapa antigo: 117.318 hexágonos de 5 km² cada, no estilo de um jogo de estratégia. Funciona no navegador, no celular e no computador, em português e em inglês. *Alterosas* é um antigo apelido do estado, por causa das montanhas.
 
+**Feito pelo Claude Opus 5.6**
+
 [Read it in English](README.md) · Projeto irmão: [Pindorama](https://github.com/ozifrs/pindorama), o Brasil inteiro
 
 ## Um mapa pequeno, aqui mesmo
@@ -60,4 +62,4 @@ O relato completo está no mapa, em **Fontes e método**.
 
 O código e os desenhos originais estão sob a [licença MIT](LICENSE). Dados, ícones e letras mantêm as condições de seus autores: veja [CREDITS.md](CREDITS.md). Um limite importante: os rios, as estradas e as ferrovias vêm do Global Map of Brazil, livre só para uso não comercial.
 
-Inspirado em [karpathy.ai/usaciv](https://karpathy.ai/usaciv) e [Europe-Civilization](https://github.com/lmveprog/Europe-Civilization). Sem ligação com os jogos Civilization; não é um produto oficial do IBGE nem do Governo de Minas Gerais. Feito com o Claude.
+Inspirado em [karpathy.ai/usaciv](https://karpathy.ai/usaciv) e [Europe-Civilization](https://github.com/lmveprog/Europe-Civilization). Sem ligação com os jogos Civilization; não é um produto oficial do IBGE nem do Governo de Minas Gerais.

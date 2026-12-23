@@ -6,6 +6,8 @@
 
 The Brazilian state of Minas Gerais as a block of land in relief, lying on an old map: 117,318 hexagons of 5 km² each, in the style of a strategy game. It runs in the browser, on phones and computers, in Portuguese and English. *Alterosas* is an old nickname of the state, after its mountains.
 
+**Made by Claude Opus 5.6**
+
 [Leia em português](LEIAME.md) · Sister project: [Pindorama](https://github.com/ozifrs/pindorama), all of Brazil
 
 ## A small map right here
@@ -80,4 +82,4 @@ The full account is in the map, under **Sources and method**.
 
 The code and the original artwork are under the [MIT licence](LICENSE). Data, icons and fonts keep the terms of their authors: see [CREDITS.md](CREDITS.md). One limit to know about: the rivers, roads and railways come from the Global Map of Brazil, which is free only for non-commercial use.
 
-Inspired by [karpathy.ai/usaciv](https://karpathy.ai/usaciv) and [Europe-Civilization](https://github.com/lmveprog/Europe-Civilization). Not affiliated with the Civilization games, nor an official product of IBGE or of the state of Minas Gerais. Made with Claude.
+Inspired by [karpathy.ai/usaciv](https://karpathy.ai/usaciv) and [Europe-Civilization](https://github.com/lmveprog/Europe-Civilization). Not affiliated with the Civilization games, nor an official product of IBGE or of the state of Minas Gerais.
