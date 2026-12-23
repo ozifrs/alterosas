@@ -205,10 +205,10 @@ class Map3D{
   setFog(open){const D=this.D,gl=this.gl;if(!open){this.fogTo=0;this.fogOpen=null;this.chunks.clear();this.instKey='';return}const f=this.fog=new Uint8Array(D.N);for(let i=0;i<D.N;i++)f[i]=D.own[i]<D.M?(open(D.own[i])?0:255):128;/* outside: half, so the edge stays soft */
     for(let i=0;i<D.N;i++)if(D.own[i]>=D.M){let a=0,n=0;for(let k=0;k<6;k++){const j=P.nb(i,k);if(j>=0&&D.own[j]<D.M){a+=f[j];n++}}if(n)f[i]=a/n}
     gl.bindTexture(gl.TEXTURE_2D,this.tx.fog);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,512,512,0,gl.RED,gl.UNSIGNED_BYTE,f);this.fogTo=1;this.fogOpen=open;this.chunks.clear();this.instKey=''}
-  setShow(kinds,nature){this.kinds=new Set(kinds);this.nature=nature?1:0;this.chunks.clear();this.instKey=''}
+  setShow(kinds,nature,extra){this.extra=!!extra;this.kinds=new Set(kinds);this.nature=nature?1:0;this.chunks.clear();this.instKey=''}
   /* lines drawn on top: {pts:[[x,z]..], c:[r,g,b], w: pixels, kind: 8 route | 9 dashed, round} */
   setPaths(L){const gl=this.gl;for(const p of this.paths)if(p.g){gl.deleteVertexArray(p.g.v)}this.paths=L||[]}
-  has(s){return this.kinds.has(s.k)}
+  has(s){return this.kinds.has(s.k)&&(!s.small||this.extra)}
   /* ---------- camera */
   /* height of the ground in world units (without the block), at a level of detail */
   sample(x,z,lod){const u=clamp((x-FR[0])/FR[2],.001,.999),v=clamp((z-FR[1])/FR[3],.001,.999),L=this.hl,f=l=>{const g=L[Math.min(L.length-1,l)],a=u*g.w-.5,b=v*g.h-.5,i=Math.floor(a),j=Math.floor(b),s=a-i,t=b-j,X=q=>clamp(q,0,g.w-1),Y=q=>clamp(q,0,g.h-1)*g.w;return(g.d[Y(j)+X(i)]*(1-s)+g.d[Y(j)+X(i+1)]*s)*(1-t)+(g.d[Y(j+1)+X(i)]*(1-s)+g.d[Y(j+1)+X(i+1)]*s)*t},l0=Math.floor(lod),k=lod-l0,q=(k>0?f(l0)*(1-k)+f(l0+1)*k:f(l0))/255;return q*q*3000}

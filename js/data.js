@@ -3,7 +3,7 @@
 'use strict';
 const P=window.P=window.P||{};
 /* file and size in kB, for the progress bar */
-const FILES={world:['data/world.json',740],towns:['data/towns.json',442],lines:['data/lines.json',307],places:['data/places.json',193],src:['data/sources.json',43],icons:['data/icons.json',156],sprites:['art/sprites.json',3],ground:['art/ground.webp',737],atlas:['art/sprites.webp',419],relief:['art/relief.webp',474],height:['art/height.png',258],water:['art/water.png',228],paper:['art/paper.webp',52],coast:['art/coast.png',61],tint:['art/tint.webp',2]};
+const FILES={world:['data/world.json',740],towns:['data/towns.json',442],lines:['data/lines.json',307],places:['data/places.json',276],riches:['data/riches.json',170],src:['data/sources.json',45],icons:['data/icons.json',227],sprites:['art/sprites.json',3],ground:['art/ground.webp',737],atlas:['art/sprites.webp',419],relief:['art/relief.webp',474],height:['art/height.png',258],water:['art/water.png',228],paper:['art/paper.webp',52],coast:['art/coast.png',61],tint:['art/tint.webp',2]};
 /* one small raw-deflate decoder, for browsers without DecompressionStream('deflate-raw') */
 function inflate(src,size){
   const out=new Uint8Array(size),LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LX=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
@@ -60,7 +60,8 @@ async function build(R){
   T.cx=T.cell.map(c=>P.centre(c)[0]);T.cz=T.cell.map(c=>P.centre(c)[1]);D.seatAt=new Map(T.cell.map((c,m)=>[c,m]));D.byPop=[...Array(n).keys()].sort((a,b)=>T.p26[b]-T.p26[a]);D.rankOf=new Int32Array(n);D.byPop.forEach((m,i)=>D.rankOf[m]=i+1);D.byCode=new Map(T.code.map((c,i)=>[c,i]));
   D.smallAt=new Map();for(const d of [...D.districts,...D.villages]){const c=P.cellAt(d.x,d.z);if(c<0||D.seatAt.has(c))continue;let a=D.smallAt.get(c);if(!a)D.smallAt.set(c,a=[]);a.push(d)}D.districtsOf=Array.from({length:n},()=>[]);D.villagesOf=Array.from({length:n},()=>[]);D.districts.forEach(d=>D.districtsOf[d.m].push(d));D.villages.forEach(d=>D.villagesOf[d.m].push(d));
   D.bh=T.n.indexOf('Belo Horizonte');D.cells=new Int32Array(n);for(let i=0;i<N;i++)if(D.own[i]<n)D.cells[D.own[i]]++;
-  D.siteAt=new Map();D.sites=[];if(P.places)P.places(D,R);
+  const K=R.riches;if(K)for(const k of['fv','mc'])K[k]={bytes:await unpack(K[k][1],K[k][0])};
+  D.siteAt=new Map();D.sites=[];if(P.places)P.places(D,R);if(P.riches)P.riches(D,R);
   return D;
 }
 /* geometry on the grid: 1 world unit = centre to corner of a hexagon */

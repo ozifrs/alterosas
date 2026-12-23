@@ -7,9 +7,9 @@ P.lang='pt';const T=P.T=(en,pt)=>P.lang==='en'?en:pt;
 const NF={};const nf=(d,min=0)=>{const k=P.lang+d+min;return NF[k]||(NF[k]=new Intl.NumberFormat(P.lang==='en'?'en-US':'pt-BR',{maximumFractionDigits:d,minimumFractionDigits:min}))};
 P.int=v=>v==null?'–':nf(0).format(Math.round(v));P.num=(v,d=1)=>v==null?'–':nf(d).format(v);P.fix=(v,d)=>v==null?'–':nf(d,d).format(v);
 /* 1.234.567 -> 1,23 milhão / 1.23 million */
-P.short=v=>{if(v==null)return'–';const a=Math.abs(v),f=(x,en,pt,pts)=>nf(x>=100?0:x>=10?1:2).format(x)+' '+T(en,Math.abs(x)<2?pt:pts);return a>=1e12?f(v/1e12,'trillion','trilhão','trilhões'):a>=1e9?f(v/1e9,'billion','bilhão','bilhões'):a>=1e6?f(v/1e6,'million','milhão','milhões'):a>=1e4?nf(a>=1e5?0:1).format(v/1e3)+T('k',' mil'):nf(a<10?1:0).format(v)};
+P.short=v=>{if(v==null)return'–';if(Math.abs(v)>=999500&&Math.abs(v)<1e6)v=Math.sign(v)*1e6;const a=Math.abs(v),f=(x,en,pt,pts)=>nf(x>=100?0:x>=10?1:2).format(x)+' '+T(en,Math.abs(x)<2?pt:pts);return a>=1e12?f(v/1e12,'trillion','trilhão','trilhões'):a>=1e9?f(v/1e9,'billion','bilhão','bilhões'):a>=1e6?f(v/1e6,'million','milhão','milhões'):a>=1e4?nf(a>=1e5?0:1).format(v/1e3)+T('k',' mil'):nf(a<10?1:0).format(v)};
 /* the same in as few letters as possible, for labels on the map */
-P.tiny=v=>{if(v==null)return'–';const a=Math.abs(v);return a>=1e9?nf(a>=1e10?0:1).format(v/1e9)+T('B',' bi'):a>=1e6?nf(a>=1e8?0:1).format(v/1e6)+T('M',' mi'):a>=1e3?nf(a>=1e4?0:1).format(v/1e3)+T('k',' mil'):nf(a<10?1:0).format(v)};
+P.tiny=v=>{if(v==null)return'–';if(Math.abs(v)>=999500&&Math.abs(v)<1e6)v=Math.sign(v)*1e6;const a=Math.abs(v);return a>=1e9?nf(a>=1e10?0:1).format(v/1e9)+T('B',' bi'):a>=1e6?nf(a>=1e8?0:1).format(v/1e6)+T('M',' mi'):a>=1e3?nf(a>=1e4?0:1).format(v/1e3)+T('k',' mil'):nf(a<10?1:0).format(v)};
 P.ord=n=>{if(P.lang!=='en')return P.int(n)+'º';const a=n%100,b=n%10;return P.int(n)+(a>10&&a<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th')};
 /* a figure of a measure with its unit in words */
 P.full=(q,v)=>q.f(v)+(q.un&&v!=null?' '+T(q.un[0],q.un[1]):'');
@@ -21,7 +21,7 @@ const R=P.RAMP={economia:['#FFF3CF','#FADF93','#F0C04F','#DB9A22','#B47312','#84
 /* ---------- themes: id, icon, colour, measures */
 P.THEMES=[
  {id:'economia',ic:'coins',c:'#B9770E',n:['Economy','Economia'],m:['gpc','sal','inc','emp','gdp','gini','sector']},
- {id:'campo',ic:'tractor',c:'#5F8420',n:['Farming','Campo'],m:['cofkm','mlkkm','akm','apc','crop','pas']},
+ {id:'campo',ic:'tractor',c:'#5F8420',n:['Farming','Campo'],m:['cofkm','mlkkm','akm','apc','ash','crop','pas']},
  {id:'industria',ic:'gears',c:'#BC5322',n:['Industry','Indústria'],m:['ipc','ish']},
  {id:'escola',ic:'flask',c:'#17767F',n:['Learning','Saber'],m:['ideb','lit','deg','enr','rnd']},
  {id:'cultura',ic:'mask',c:'#B03779',n:['Culture','Cultura'],m:['cul','mus','since']},
@@ -47,6 +47,7 @@ P.defineMeasures=()=>{
   mlkkm:{n:['Milk','Leite'],l:['Litres per hectare of the whole territory, 2025','Litros por hectare de todo o território, 2025'],d:['Milk of 2025 divided by the area of the municipality','Leite de 2025 dividido pela área do município'],num:m=>V.mlk[m]*1000,den:m=>V.km[m]*100,f:v=>P.num(v,v<10?1:0)+' L/ha',t:v=>P.num(v,0),b:[30,80,140,220,350,600],r:'gente',s:'IBGE, PPM 2025'},
   akm:{n:['Farm output per km²','Agro por km²'],l:['R$ thousand a year, 2021','Mil R$ por ano, 2021'],d:['Value added by farming divided by the area','Valor adicionado da agropecuária dividido pela área'],num:m=>V.va[0][m],den:area,f:v=>'R$ '+P.num(v,v<10?1:0)+T('k',' mil'),t:v=>P.num(v,v<10?1:0),b:[20,40,65,100,180,300],s:'IBGE',sc:1},
   apc:{n:['Farm output per person','Agro por habitante'],l:['R$ a year, 2021','R$ por ano, 2021'],d:['Value added by farming divided by the people of the 2022 census','Valor adicionado da agropecuária dividido pela população do Censo 2022'],num:m=>V.va[0][m]==null?null:V.va[0][m]*1000,den:p22,f:rs,t:P.tiny,b:[800,1700,2800,4500,8e3,15e3],s:'IBGE',sc:1},
+  ash:{n:['Farming share','Peso do agro'],l:['Of the local economy, 2021','Na economia local, 2021'],num:m=>V.va[0][m]==null?null:Math.max(0,V.va[0][m]),den:m=>V.va.reduce((a,q)=>a+Math.max(0,q[m]||0),0),k:100,f:pc,b:[5,10,15,21,28,38],s:'IBGE'},
   crop:{n:['Cropland','Lavouras'],l:['Share of the land, 2025','Parte do território, 2025'],...share('crop',area),f:pc,b:[.3,1.5,5,12,24,40],s:'MapBiomas'},
   pas:{n:['Pasture','Pastagem'],l:['Share of the land, 2025','Parte do território, 2025'],...share('pas',area),f:pc,b:[20,32,43,53,63,74],s:'MapBiomas'},
   ipc:{n:['Industry per person','Indústria por habitante'],l:['R$ a year, 2021','R$ por ano, 2021'],d:['Value added by industry, mining included, divided by the people of the 2022 census','Valor adicionado da indústria, com a mineração, dividido pela população do Censo 2022'],num:m=>V.va[1][m]==null?null:Math.max(0,V.va[1][m])*1000,den:p22,f:rs,t:P.tiny,b:[500,1000,2e3,4500,12e3,4e4],s:'IBGE',sc:1},
