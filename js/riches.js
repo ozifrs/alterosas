@@ -115,6 +115,8 @@ P.riches=(D,R)=>{
   const b=K.mc.bytes,L=b.length/3;let p=0,c=0,cells=[];const lists=[];for(let i=0;i<L;i++){const d=b[i]|b[L+i]<<8,s=b[2*L+i];if(d===65535){lists.push(cells);cells=[];c=0;continue}c+=d;if(s)cells.push([c,s/50])}
   const mc={};for(const g in MI)for(const k in MI[g])mc[k]=g;const min=Object.fromEntries(K.min.map((q,i)=>[q.k,{...q,cells:lists[i]}]));
   for(const g in MI)for(const k in MI[g]){const q=MI[g][k],z=min[k]||{n:0,km:0,m:[],cells:[]},r=RES[k]={k,cat:g,kind:'min',n:[q[0],q[1]],sym:q[2]||null,ic:q[3],al:'',c:q[4],e:q[5],d:q[6],no:z.n,km:z.km,bn:z.b,m:z.m,cells:z.cells,s:'ANM',pr:K.prod&&K.prod[k]};r.per=K.per&&K.per[k]||null;r.v=new Float32Array(M);for(const[m,a]of z.m)r.v[m]=a;r.o=z.m.map(a=>a[0])}
+  /* rare earths: no title yet, but companies study the ground; km2 by town */
+  if(K.ree&&RES.rare_earths){const s=RES.rare_earths.sty=new Float32Array(M);for(let i=0;i<K.ree.length;i+=2)s[K.ree[i]]=K.ree[i+1]}
   for(const k in EN){const q=EN[k];RES[k]={k,cat:'ene',kind:'ene',n:[q[0],q[1]],ic:q[2],al:'',c:q[3],e:q[4],d:q[5],s:k==='hydro'||k==='solar'?'ANEEL':k==='ethanol'?'EPE':'IDE-Sisema, ANEEL'}}
   /* treasures */
   const pts=u=>{const f=P.reader(u),L=[];let p=0;while(!f.end())L.push([p+=f(),f()]);return L},tally=S=>{const c=new Map(),v=new Float32Array(M);for(const s of S){const i=P.cellAt(s.x,s.z);if(i>=0)c.set(i,(c.get(i)||0)+1);v[s.m]++}return[[...c],v]};
