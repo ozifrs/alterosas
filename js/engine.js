@@ -189,7 +189,7 @@ class Map3D{
     const vao=f=>{const v=gl.createVertexArray();gl.bindVertexArray(v);f();gl.bindVertexArray(null);return v},buf=(t,d,u)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u||gl.STATIC_DRAW);return b},M=this.NG=LOW?24:32,gv=new Float32Array((M+1)**2*2),gi=new Uint16Array(M*M*6);let k=0;for(let j=0;j<=M;j++)for(let i=0;i<=M;i++){gv[k++]=i/M;gv[k++]=j/M}k=0;for(let j=0;j<M;j++)for(let i=0;i<M;i++){const a=j*(M+1)+i;gi.set([a,a+M+1,a+1,a+1,a+M+1,a+M+2],k);k+=6}
     this.vg=vao(()=>{buf(gl.ARRAY_BUFFER,gv);const a=this.pg.a('a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);buf(gl.ELEMENT_ARRAY_BUFFER,gi)});
     const quad=new Float32Array([0,0,1,0,0,1,1,1]);this.vq=vao(()=>{buf(gl.ARRAY_BUFFER,quad);const a=this.pb.a('a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0)});this.vp=vao(()=>{buf(gl.ARRAY_BUFFER,quad);const a=this.pg.a('a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0)});
-    this.line_=g=>({n:g.i.length,v:vao(()=>{buf(gl.ARRAY_BUFFER,g.v);[['p',2,0],['n',2,8],['s',3,16]].forEach(([k,c,o])=>{const a=this.pl.a(k);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,c,gl.FLOAT,false,28,o)});buf(gl.ELEMENT_ARRAY_BUFFER,g.i)})});this.vl={};for(const k in this.geo)this.vl[k]=this.line_(this.geo[k]);if(this.regOf){this.reg=null;this.setRegions(this.regOf)}for(const p of this.paths)p.g=null;
+    this.line_=g=>{const b=[];return{n:g.i.length,b,v:vao(()=>{b.push(buf(gl.ARRAY_BUFFER,g.v));[['p',2,0],['n',2,8],['s',3,16]].forEach(([k,c,o])=>{const a=this.pl.a(k);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,c,gl.FLOAT,false,28,o)});b.push(buf(gl.ELEMENT_ARRAY_BUFFER,g.i))})}};this.unline=g=>{gl.deleteVertexArray(g.v);for(const x of g.b)gl.deleteBuffer(x)};this.vl={};for(const k in this.geo)this.vl[k]=this.line_(this.geo[k]);if(this.regOf){this.reg=null;this.setRegions(this.regOf)}for(const p of this.paths)p.g=null;
     this.vw_=vao(()=>{buf(gl.ARRAY_BUFFER,this.wall.v);[['a',4,0],['b',2,16]].forEach(([k,c,o])=>{const a=this.pw.a(k);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,c,gl.FLOAT,false,24,o)});buf(gl.ELEMENT_ARRAY_BUFFER,this.wall.i)});
     this.vs={n:0};this.vs.v=vao(()=>{buf(gl.ARRAY_BUFFER,quad);let a=this.ps.a('q');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);this.vs.b=buf(gl.ARRAY_BUFFER,16,gl.DYNAMIC_DRAW);a=this.ps.a('i');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(a,1)});this.instKey='';
     gl.disable(gl.CULL_FACE);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -208,7 +208,7 @@ class Map3D{
   /* nature: 1 trees and animals too, 0 only towns and places, -1 no houses either, so that the colour of each hexagon can be seen */
   setShow(kinds,nature,extra){this.extra=!!extra;this.kinds=new Set(kinds);this.nature=nature>0?1:0;this.bare=nature<0;this.chunks.clear();this.instKey=''}
   /* lines drawn on top: {pts:[[x,z]..], c:[r,g,b], w: pixels, kind: 8 route | 9 dashed, round} */
-  setPaths(L){const gl=this.gl;for(const p of this.paths)if(p.g){gl.deleteVertexArray(p.g.v)}this.paths=L||[]}
+  setPaths(L){const gl=this.gl;for(const p of this.paths)if(p.g){this.unline(p.g);p.g=null}this.paths=L||[]}
   has(s){return this.kinds.has(s.k)&&(!s.small||this.extra)}
   /* ---------- camera */
   /* height of the ground in world units (without the block), at a level of detail */
@@ -309,7 +309,7 @@ class Map3D{
     const grow=smooth(6.2,11,px)*rv;if(grow>.01){this.buildInstances();if(this.vs.n){gl.useProgram(this.ps.p);const s=this.ps.u;this.bind([[T2,t.field],[T2,t.rect],[T2,t.atlas]]);gl.uniform1i(s.tField,0);gl.uniform1i(s.tRect,1);gl.uniform1i(s.tS,2);gl.uniformMatrix4fv(s.uVP,false,this.M);hz(s);gl.uniform2f(s.uView,this.vw,this.vh);gl.uniform1f(s.uFoc,this.vh/2*F);gl.uniform1f(s.uDist,v.d);gl.uniform1f(s.uHaze,haze);gl.uniform1f(s.uGrow,.35+.65*grow);gl.uniform1f(s.uA,Math.min(1,grow*1.6)*(this.nature?1:1));gl.bindVertexArray(this.vs.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,this.vs.n)}}
     gl.depthMask(true);gl.bindVertexArray(null);return busy}
   /* lines between groups of municipalities; group(m) -> number */
-  setRegions(group){this.regOf=group;if(this.reg)this.gl.deleteVertexArray(this.reg.v);this.reg=null;if(!group)return;const D=this.D,o=new Uint16Array(D.N);for(let i=0;i<D.N;i++)o[i]=D.own[i]<D.M?group(D.own[i]):65535;this.reg=this.line_(this.ribbon(this.edges((a,b)=>b!==65535,0,o),1,1))}
+  setRegions(group){this.regOf=group;if(this.reg)this.unline(this.reg);this.reg=null;if(!group)return;const D=this.D,o=new Uint16Array(D.N);for(let i=0;i<D.N;i++)o[i]=D.own[i]<D.M?group(D.own[i]):65535;this.reg=this.line_(this.ribbon(this.edges((a,b)=>b!==65535,0,o),1,1))}
 }
 P.Map3D=Map3D;
 })();
